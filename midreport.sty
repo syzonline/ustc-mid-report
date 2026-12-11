@@ -1,0 +1,646 @@
+\ProvidesPackage{midreport}[2026/12/11 USTC academic midterm report template]
+
+% =============================================================================
+% 1. 宏包选项：排版模式 / 字体方案 / 提示语显示
+% =============================================================================
+\newif\ifstrictmode\strictmodefalse      % 默认 long（支持 25-30 页长文跨页）
+\newif\ifshowprompts\showpromptstrue     % 默认保留原件“内容要点”等提示语
+\def\midreport@fontmode{original}        % 默认 original（按 modern-ustc-proposal 方案加载原件同名正文字库）
+
+\DeclareOption{long}{\strictmodefalse}
+\DeclareOption{strict}{\strictmodetrue}
+\DeclareOption{enhanced}{\def\midreport@fontmode{enhanced}}
+\DeclareOption{original}{\def\midreport@fontmode{original}}
+\DeclareOption{draft}{\def\midreport@fontmode{draft}}
+\DeclareOption{showprompts}{\showpromptstrue}
+\DeclareOption{hideprompts}{\showpromptsfalse}
+\ProcessOptions\relax
+
+% =============================================================================
+% 2. 页面设置与基础宏包（严格对齐 introduction.md §2.1）
+%    A4 纵向 210x297mm；上/下/左 21mm，右 20mm（版心 169x255mm）；页脚距底 10mm
+% =============================================================================
+\RequirePackage[a4paper,top=21mm,bottom=21mm,left=21mm,right=20mm,footskip=11mm]{geometry}
+\RequirePackage{xcolor,tabularray,amssymb,amsmath,bm,etoolbox,enumitem}
+\RequirePackage{graphicx,booktabs,caption,subcaption,needspace,array,multirow,listings}
+\RequirePackage[most]{tcolorbox}
+\usetikzlibrary{positioning,arrows.meta}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage[hidelinks,bookmarks=true,bookmarksnumbered=false]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\sizebp{8.5}{12},
+  columns=flexible,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!45},
+  backgroundcolor=\color{black!2},
+  xleftmargin=3mm,
+  xrightmargin=3mm,
+  aboveskip=2mm,
+  belowskip=2mm,
+  numbers=left,
+  numberstyle=\sizebp{7.5}{10}\color{black!55},
+  numbersep=6pt,
+  keepspaces=true,
+  showstringspaces=false,
+}
+
+% =============================================================================
+% 3. 三档字体解析（enhanced / original / draft）
+% =============================================================================
+\ifdefstring{\midreport@fontmode}{original}{%
+  % 原件同名模式（参考 ustctug/modern-ustc-proposal 方案，使用 SimSun/SimHei/STXingkai/STKaiti/KaiTi_GB2312/Times New Roman）
+  \IfFileExists{fonts/times.ttf}{%
+    \setmainfont{times.ttf}[Path=fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]%
+  }{\setmainfont{Times New Roman}}%
+  \IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{\setmonofont{Liberation Mono}}%
+  \IfFileExists{fonts/simsun.ttc}{%
+    \setCJKmainfont{simsun.ttc}[Path=fonts/,AutoFakeBold=2]%
+    \setCJKmonofont{simsun.ttc}[Path=fonts/]%
+  }{\IfFileExists{fonts/SimSun.ttf}{%
+      \setCJKmainfont{SimSun.ttf}[Path=fonts/,AutoFakeBold=2]%
+      \setCJKmonofont{SimSun.ttf}[Path=fonts/]%
+    }{\setCJKmainfont[AutoFakeBold=2]{SimSun}\setCJKmonofont{SimSun}}}%
+  \IfFileExists{fonts/SimHei.ttf}{%
+    \newCJKfontfamily\BlackFace{SimHei.ttf}[Path=fonts/,AutoFakeBold=1.5]%
+  }{\IfFileExists{fonts/simhei.ttf}{%
+      \newCJKfontfamily\BlackFace{simhei.ttf}[Path=fonts/,AutoFakeBold=1.5]%
+    }{\newCJKfontfamily\BlackFace[AutoFakeBold=1.5]{SimHei}}}%
+  \IfFileExists{fonts/STXINGKA.TTF}{%
+    \newCJKfontfamily\CampusFace{STXINGKA.TTF}[Path=fonts/]%
+  }{\newCJKfontfamily\CampusFace{STXingkai}}%
+  \IfFileExists{fonts/STKAITI.TTF}{%
+    \newCJKfontfamily\NoteFace{STKAITI.TTF}[Path=fonts/]%
+  }{\newCJKfontfamily\NoteFace{STKaiti}}%
+  \IfFileExists{fonts/kaiti_gb2312.ttf}{%
+    \newCJKfontfamily\ImprintFace{kaiti_gb2312.ttf}[Path=fonts/,AutoFakeBold=2]%
+  }{\IfFileExists{fonts/SimKai.ttf}{%
+      \newCJKfontfamily\ImprintFace{SimKai.ttf}[Path=fonts/,AutoFakeBold=2]%
+    }{\IfFontExistsTF{KaiTi_GB2312}{%
+        \newCJKfontfamily\ImprintFace[AutoFakeBold=2]{KaiTi_GB2312}%
+      }{\newCJKfontfamily\ImprintFace[AutoFakeBold=2]{KaiTi}}}}%
+  \IfFileExists{fonts/Deng.ttf}{%
+    \newCJKfontfamily\NormalFace{Deng.ttf}[Path=fonts/,BoldFont=Dengb.ttf]%
+    \newfontfamily\FooterFace{Deng.ttf}[Path=fonts/]%
+  }{\IfFontExistsTF{DengXian}{%
+      \newCJKfontfamily\NormalFace{DengXian}%
+      \newfontfamily\FooterFace{DengXian}%
+    }{%
+      \newCJKfontfamily\NormalFace{Noto Sans CJK SC Light}[%
+        BoldFont={Noto Sans CJK SC Medium},Script=CJK,Language=Chinese Simplified]%
+      \newfontfamily\FooterFace{Noto Sans CJK SC Light}%
+    }}%
+}{%
+\ifdefstring{\midreport@fontmode}{enhanced}{%
+  % 开源高还原模式（SIL OFL / Apache 合法开源字库；显式指定 Simplified Chinese 简体字形）
+  \setmainfont{Liberation Serif}%
+  \setmonofont{Liberation Mono}%
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}%
+  \setCJKmonofont{Noto Sans Mono CJK SC}[Script=CJK,Language=Chinese Simplified]%
+  \setsansfont{Noto Sans CJK SC Light}[BoldFont={Noto Sans CJK SC Medium}]%
+  \newCJKfontfamily\BlackFace{Noto Sans CJK SC Medium}[%
+    BoldFont={Noto Sans CJK SC Bold},Script=CJK,Language=Chinese Simplified]%
+  \newCJKfontfamily\NormalFace{Noto Sans CJK SC Light}[%
+    BoldFont={Noto Sans CJK SC Medium},Script=CJK,Language=Chinese Simplified]%
+  \newfontfamily\FooterFace{Noto Sans CJK SC Light}%
+  \IfFileExists{fonts/MaShanZheng-Regular.ttf}{%
+    \newCJKfontfamily\CampusFace{MaShanZheng-Regular.ttf}[Path=fonts/]%
+  }{\newCJKfontfamily\CampusFace{Ma Shan Zheng}}%
+  \IfFileExists{fonts/LXGWWenKai-Regular.ttf}{%
+    \newCJKfontfamily\NoteFace{LXGWWenKai-Regular.ttf}[Path=fonts/,BoldFont=LXGWWenKai-Medium.ttf]%
+    \newCJKfontfamily\ImprintFace{LXGWWenKai-Regular.ttf}[Path=fonts/,BoldFont=LXGWWenKai-Medium.ttf]%
+  }{%
+    \newCJKfontfamily\NoteFace{LXGW WenKai}[BoldFont={LXGW WenKai Medium}]%
+    \newCJKfontfamily\ImprintFace{LXGW WenKai}[BoldFont={LXGW WenKai Medium}]%
+  }%
+}{%
+  % draft：零外部依赖兜底模式（TeX Live 内置 TeXGyreTermesX + Fandol）
+  \setmainfont{TeXGyreTermesX-Regular.otf}[
+    BoldFont=TeXGyreTermesX-Bold.otf,
+    ItalicFont=TeXGyreTermesX-Italic.otf,
+    BoldItalicFont=TeXGyreTermesX-BoldItalic.otf]%
+  \setmonofont{SourceCodePro-Regular.otf}%
+  \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}%
+  \setCJKmonofont{FandolFang-Regular.otf}%
+  \newCJKfontfamily\BlackFace{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]%
+  \newCJKfontfamily\CampusFace{FandolKai-Regular.otf}%
+  \newCJKfontfamily\NoteFace{FandolKai-Regular.otf}%
+  \newCJKfontfamily\ImprintFace[AutoFakeBold=2]{FandolKai-Regular.otf}%
+  \newCJKfontfamily\NormalFace[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}%
+  \newfontfamily\FooterFace{TeXGyreTermesX-Regular.otf}%
+}}
+
+% =============================================================================
+% 4. 字号、页码样式与通用符号辅助宏
+% =============================================================================
+\newcommand{\sizebp}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\linespread{1}
+\setlength\parindent{0pt}
+\setlength\parskip{0pt}
+
+% 页脚页码严格对齐 footer1.xml：居中、等线小五（9pt）
+\def\ps@reportplain{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\hfil{\FooterFace\sizebp{9}{12}\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+
+% 图表注格式（框内非浮动学术图表）
+\captionsetup{
+  font={small},
+  labelfont={bf},
+  labelsep=quad,
+  skip=4pt
+}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+
+% 一级标题：一、简况为黑体三号（16pt）；二/三/四为黑体小三（15pt）
+\newcommand{\sectionlabel}[2][15]{%
+  \par\Needspace{22mm}%
+  {\noindent\BlackFace\sizebp{#1}{21}#2\par}%
+  \vspace{1.2mm}%
+}
+
+% 复选框（Unicode 视觉一致的空心方框 / 勾选方框）
+\newcommand{\tickbox}[2]{\ifdefstring{#1}{#2}{$\boxtimes$}{$\square$}}
+
+% 表 1 复选框（左起对齐缩进，两行复选框纵向严格对齐）
+\newcommand{\degreesleft}{%
+  \hspace*{18mm}\makebox[48mm][l]{\tickbox\DegreeType{硕士}\ 学术学位硕士}%
+  \tickbox\DegreeType{博士}\ 学术学位博士%
+}
+\newcommand{\modesleft}{%
+  \hspace*{18mm}\makebox[48mm][l]{\tickbox\StudyMode{全日制}\ 全日制}%
+  \tickbox\StudyMode{非全日制}\ 非全日制%
+}
+
+% 表 5 复选框（居中对齐，匹配原件 Table 5 Row 3 jc="center"）
+\newcommand{\degreescenter}{%
+  \tickbox\DegreeType{硕士}\ 学术学位硕士\qquad\qquad\tickbox\DegreeType{博士}\ 学术学位博士%
+}
+
+\newcommand{\blankdate}{年\quad 月\quad 日}
+
+% =============================================================================
+% 5. 严格高度计量盒（用于固定单页表单及 strict 模式防溢出检测）
+% =============================================================================
+\newbox\contentbox
+\newcommand{\checkedblock}[4]{% 栏名、内宽、可用高度、内容
+  \setbox\contentbox=\vbox{\hsize=#2\relax\linewidth=\hsize
+    \parindent=0pt\relax #4\par}%
+  \ifdim\dimexpr\ht\contentbox+\dp\contentbox\relax>#3\relax
+    \PackageError{midreport}{Field '#1' exceeds its printable height}{Shorten the field in report.tex or switch to [long] mode. Do not reduce the print size.}%
+  \fi
+  \vbox to #3{\unvbox\contentbox\vfil}%
+}
+
+% =============================================================================
+% 6. 长文跨页外框与框内学术写作工具（二、三、四部分）
+% =============================================================================
+% 提示语控制
+\newcommand{\promptline}[1]{%
+  \ifshowprompts
+    {\par\noindent\hspace*{3em}\sizebp{10.5}{18}#1\par\vspace{1.5mm}}%
+  \fi
+}
+\newcommand{\promptlineflush}[1]{%
+  \ifshowprompts
+    {\par\noindent\sizebp{10.5}{18}#1\par\vspace{1.5mm}}%
+  \fi
+}
+
+% 框内二级标题（严格对齐原件：宋体四号 14pt，首行缩进 2 字符，1.5 倍行距；防孤行）
+\newcommand{\subtopic}[1]{%
+  \par\addvspace{1.5mm}%
+  {\noindent\hspace*{2em}\sizebp{14}{21}#1\par}%
+  \nopagebreak[4]\vspace{1mm}\nopagebreak[4]%
+  \@afterindenttrue\@afterheading
+}
+
+% 框内三级/四级学术标题（面向 25-30 页长文组织，注入 \@afterheading 防止跨页孤行）
+\newcommand{\reportsubsec}[1]{%
+  \par\addvspace{3.5mm}%
+  {\noindent\BlackFace\sizebp{12}{18}#1\par}%
+  \nopagebreak[4]\vspace{1.5mm}\nopagebreak[4]%
+  \@afterindenttrue\@afterheading
+}
+\newcommand{\reportsubsubsec}[1]{%
+  \par\addvspace{2.2mm}%
+  {\noindent\bfseries\sizebp{10.5}{17}#1\par}%
+  \nopagebreak[4]\vspace{1mm}\nopagebreak[4]%
+  \@afterindenttrue\@afterheading
+}
+
+% 框内非浮动学术图环境（设置 type=figure 后请直接使用 \caption{...}，原生支持 subfigure 且图号连贯）
+\newenvironment{reportfigure}[1][45mm]{%
+  \par\vspace{2mm}%
+  \begin{center}%
+  \begin{minipage}{0.98\linewidth}\centering
+  \captionsetup{type=figure}%
+}{%
+  \end{minipage}\end{center}\par\vspace{2mm}%
+}
+
+% 框内非浮动学术三线表环境（设置 type=table 后请直接使用 \caption{...}，原生支持 booktabs）
+\newenvironment{reporttable}[1][32mm]{%
+  \par\vspace{2mm}%
+  \begin{center}%
+  \begin{minipage}{0.98\linewidth}\centering\sizebp{9.5}{14}%
+  \setlength{\tabcolsep}{4pt}%
+  \captionsetup{type=table}%
+}{%
+  \end{minipage}\end{center}\par\vspace{2mm}%
+}
+
+% 框内 GB/T 7714 参考文献输出（重定义 thebibliography 使其在 tcolorbox 内平滑跨页）
+\newcommand{\PrintReportReferences}[1]{%
+  \begingroup
+    \reportsubsec{参考文献}%
+    \sizebp{9.5}{14.5}%
+    \renewenvironment{thebibliography}[1]{%
+      \list{\@biblabel{\@arabic\c@enumiv}}{%
+        \settowidth\labelwidth{\@biblabel{##1}}%
+        \leftmargin\labelwidth
+        \advance\leftmargin\labelsep
+        \setlength{\itemsep}{1.5pt}%
+        \setlength{\parsep}{0pt}%
+        \setlength{\topsep}{1pt}%
+        \usecounter{enumiv}%
+        \let\p@enumiv\@empty
+        \renewcommand\theenumiv{\@arabic\c@enumiv}%
+      }%
+      \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.\@m
+    }{\endlist}%
+    \bibliographystyle{gbt7714-numerical}%
+    \bibliography{#1}%
+  \endgroup
+}
+
+% 可跨页单实线外框（long 模式核心：每页均通过 overlay 绘制闭合 0.5bp 四边实线，与 Word 跨页表格完全一致）
+\newtcolorbox{breakableformbox}[1]{%
+  enhanced,
+  breakable,
+  sharp corners,
+  frame hidden,
+  colback=white,
+  boxrule=0.5bp,
+  overlay={\draw[black,line width=0.5bp] (frame.south west) rectangle (frame.north east);},
+  width=\linewidth,
+  left=3mm,
+  right=3mm,
+  top=2.5mm,
+  bottom=2.5mm,
+  before skip=0.8mm,
+  after skip=2mm,
+  pad at break*=2.5mm,
+  parbox=false,
+  height=#1,
+  height fixed for=none,
+  valign=top,
+  before upper={%
+    \sizebp{10.5}{18}%
+    \setlength{\parindent}{2em}%
+    \setlength{\parskip}{2pt plus 1pt}%
+  },
+}
+
+% strict 模式定高外框（保持原有严格 6 页校验能力）
+\newcommand{\strictnarrative}[3]{%
+  \par\begingroup
+  \fboxsep=2.5mm\fboxrule=.5bp\relax
+  \noindent\fbox{\checkedblock{#1}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+    {\dimexpr#2-2\fboxsep-2\fboxrule\relax}{%
+      \sizebp{10.5}{18}\setlength{\parindent}{2em}#3}}%
+  \par\endgroup
+}
+
+% 章节输入辅助宏（优先读取 chapters/ 文件，兼容 report.tex 宏直接赋值）
+\newcommand{\OverallProgressFile}{}
+\newcommand{\ProblemsAndMeasuresFile}{}
+\newcommand{\ResearchOutputsFile}{}
+\newcommand{\NextStepsFile}{}
+
+\newcommand{\midreport@emit}[2]{% #1=file macro, #2=inline macro
+  \ifdefempty{#2}{%
+    \ifdefempty{#1}{}{\IfFileExists{#1}{\input{#1}}{}}%
+  }{%
+    #2\par
+  }%
+}
+
+% =============================================================================
+% 7. 第 1 页：封面（Section 1，无页码，严格对齐 introduction.md §4.1）
+% =============================================================================
+\newcommand{\coverrow}[2]{%
+  \noindent\hspace*{14mm}%
+  \makebox[34mm][l]{#1:}\begin{minipage}[b]{107mm}\centering
+  \strut #2\par\hrule height .5bp\end{minipage}\par\vspace{6.2mm}%
+}
+
+\newcommand{\coverpage}{%
+  \thispagestyle{empty}%
+  \vspace*{5mm}%
+  {\centering
+    {\CampusFace\sizebp{26}{34}中国科学技术大学\par}%
+    \vspace{1mm}%
+    {\BlackFace\sizebp{26}{34}学术学位研究生学位论文中期报告\par}%
+  }%
+  \vspace{16mm}%
+  {\sizebp{20}{25}%
+    \coverrow{论文题目}{\ChineseTitle}%
+    \coverrow{学生姓名}{\StudentName}%
+    \coverrow{学生学号}{\StudentID}%
+    \coverrow{指导教师}{\Advisor}%
+    \coverrow{第二导师}{\ifdefempty{\SecondAdvisor}{（选填）}{\SecondAdvisor}}%
+    \coverrow{所在院系}{\Department}%
+    \coverrow{学科专业}{\Discipline}%
+    \coverrow{研究方向}{\ResearchArea}%
+    \coverrow{填表日期}{\FormDate}%
+  }%
+  \vfill
+  {\centering\ImprintFace\bfseries\sizebp{15}{22}%
+    中国科学技术大学研究生院培养处\par
+    二零二五年三月\quad 制表\par}%
+  \vspace*{6mm}%
+}
+
+% =============================================================================
+% 8. 第 2 页：说明（Section 1，无页码，严格对齐 introduction.md §4.2）
+% =============================================================================
+\newcommand{\notespage}{%
+  \thispagestyle{empty}%
+  \vspace*{4mm}%
+  {\centering\bfseries\sizebp{22}{30}说\quad 明\par}%
+  \vspace{9mm}%
+  {\NoteFace\sizebp{18}{27}%
+    \begin{enumerate}[label=\arabic*.,wide=0pt,labelindent=2em,itemsep=2pt,topsep=0pt]
+      \item 抓好研究生学位论文中期考核工作是保证学位论文质量的一个重要环节。为加强对研究生培养的过程管理，规范研究生学位论文的中期进展报告，特印发此表。
+      \item 研究生需在学科点内报告，听取意见，进行论文中期考核。
+      \item 此表在研究生论文中期考核通过后经导师签字后，交培养单位研究生教学管理办公室存档。
+    \end{enumerate}%
+  }%
+}
+
+% =============================================================================
+% 9. 第 3 页（页码 1）：一、简况 + 表格 1（9x9 底层网格，严格对齐 §4.3）
+% =============================================================================
+\newcommand{\midreport@abstractcell}{%
+  \ifdefempty{\AbstractText}{}{%
+    \ifstrictmode
+      \parbox[c]{149mm}{%
+        \leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\relax
+        \sizebp{10.5}{16.5}\setlength{\parindent}{2em}\AbstractText}%
+    \else
+      $\vcenter{\hbox{\checkedblock{abstract}{149mm}{136mm}{%
+        \leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\relax
+        \sizebp{10.5}{16.5}\setlength{\parindent}{2em}\setlength{\parskip}{2pt}\AbstractText}}}$%
+    \fi
+  }%
+}
+
+\newcommand{\overviewpage}{%
+  \sectionlabel[16]{一、简况}%
+  \noindent\makebox[\linewidth][c]{\begin{tblr}{
+    width=171.8mm,
+    hspan=minimal,
+    colspec={X[458]X[460]X[919]X[33]X[1687]X[1519]X[2232]X[995]X[1436]},
+    columns={c,m},
+    colsep=0pt,
+    rowsep=0pt,
+    hlines={.5bp},
+    vlines={.5bp},
+    row{1}={ht=11.2mm},
+    row{2-5}={ht=12.3mm},
+    row{6}={ht=142.6mm},
+    row{7}={ht=10.6mm},
+    row{8}={ht=10.9mm},
+    row{9}={ht=12.8mm},
+    % 左侧三组竖排类目严格采用等线五号加粗（NormalFace + bfseries）
+    cell{1}{1}={r=3}{font=\NormalFace\bfseries},
+    cell{4}{1}={r=2}{font=\NormalFace\bfseries},
+    cell{6}{1}={r=4}{font=\NormalFace\bfseries},
+    cell{7}{2}={r=3}{},
+    cell{1-5}{2}={c=2}{},
+    cell{1}{4}={c=2}{},
+    cell{2-3}{4}={c=6}{l,m},
+    cell{4-5}{4}={c=6}{c,m},
+    cell{6,7}{3}={c=7}{},
+    cell{8,9}{3}={c=2}{},
+    cell{8,9}{5}={c=5}{},
+    cell{6}{3}={c,m},
+  }
+    {研\\[1.5pt]究\\[1.5pt]生\\[1.5pt]简\\[1.5pt]况} & 姓\quad 名 && \StudentName && 学\quad 号 & \StudentID & 性\quad 别 & \Gender \\
+    & 学生类别 && \degreesleft &&&&& \\
+    & 培养方式 && \modesleft &&&&& \\
+    {论\\[1pt]文\\[1pt]题\\[1pt]目} & 中\quad 文 && \parbox{133mm}{\centering\sizebp{10.5}{13.5}\ChineseTitle} &&&&& \\
+    & 英\quad 文 && \parbox{133mm}{\centering\sizebp{10.5}{13.5}\EnglishTitle} &&&&& \\
+    {论\\[1.5pt]文\\[1.5pt]摘\\[1.5pt]要\\[1.5pt]和\\[1.5pt]关\\[1.5pt]键\\[1.5pt]词} & {摘\\[2pt]要} & \midreport@abstractcell &&&&&& \\
+    & {关\\[1pt]键\\[1pt]词} & 关键词数量三至五个，主题词之间空一格（英文用“ / ”分隔） &&&&&& \\
+    && 中文 && {\xeCJKsetup{CJKspace=true}\ChineseKeywords} &&&& \\
+    && 英文 && \EnglishKeywords &&&& \\
+  \end{tblr}}\par
+}
+
+% =============================================================================
+% 10. 第 4 页起：二、论文工作进展；三、成果；四、下一步安排 + 签名区
+% =============================================================================
+\newcommand{\signatureblock}{%
+  \par\Needspace{34mm}\vspace{2.5mm}%
+  \noindent\hspace*{63.5mm}\begin{minipage}{105.5mm}%
+    \sizebp{12}{20}%
+    \noindent 研究生本人签名：\hrulefill\par
+    \vspace{2mm}%
+    \noindent 指导教师（主导师）签名：\hrulefill\par
+    \vspace{5.5mm}%
+    \hfill\blankdate\hspace*{4mm}\par
+  \end{minipage}\par
+}
+
+\newcommand{\progresspage}{%
+  \sectionlabel[15]{二、论文工作进展}%
+  \ifstrictmode
+    \strictnarrative{progress}{227.9mm}{%
+      \subtopic{（一）总体进展情况}%
+      \promptline{内容要点：阐述学位论文整体推进情况，核心材料准备情况。}%
+      \midreport@emit{\OverallProgressFile}{\OverallProgress}\par\vfil
+      \subtopic{（二）重难点分析及拟采取的解决措施}%
+      \promptline{内容要点：阐述论文重点和难点及拟采取的解决措施。}%
+      \midreport@emit{\ProblemsAndMeasuresFile}{\ProblemsAndMeasures}\par
+    }%
+  \else
+    \begin{breakableformbox}{227.9mm}%
+      \subtopic{（一）总体进展情况}%
+      \promptline{内容要点：阐述学位论文整体推进情况，核心材料准备情况。}%
+      \midreport@emit{\OverallProgressFile}{\OverallProgress}%
+      \par\vspace{5mm}%
+      \subtopic{（二）重难点分析及拟采取的解决措施}%
+      \promptline{内容要点：阐述论文重点和难点及拟采取的解决措施。}%
+      \midreport@emit{\ProblemsAndMeasuresFile}{\ProblemsAndMeasures}%
+    \end{breakableformbox}%
+  \fi
+}
+
+\newcommand{\resultspage}{%
+  \sectionlabel[15]{三、已取得的与论文研究内容相关的成果}%
+  \ifstrictmode
+    \strictnarrative{outputs}{83.4mm}{%
+      \promptlineflush{已发表或已成文待发表的文章目录或其它相关研究成果。（小论文全文请另附）}%
+      \midreport@emit{\ResearchOutputsFile}{\ResearchOutputs}%
+    }%
+    \vspace{2mm}%
+    \sectionlabel[15]{四、下一步研究工作安排}%
+    \strictnarrative{next-steps}{107.6mm}{%
+      \promptlineflush{根据目前论文实际进展，下一步工作安排及时间进度安排。}%
+      \midreport@emit{\NextStepsFile}{\NextSteps}%
+    }%
+    \signatureblock
+  \else
+    \begin{breakableformbox}{83.4mm}%
+      \promptlineflush{已发表或已成文待发表的文章目录或其它相关研究成果。（小论文全文请另附）}%
+      \midreport@emit{\ResearchOutputsFile}{\ResearchOutputs}%
+    \end{breakableformbox}%
+    \vspace{2mm}%
+    \sectionlabel[15]{四、下一步研究工作安排}%
+    \begin{breakableformbox}{107.6mm}%
+      \promptlineflush{根据目前论文实际进展，下一步工作安排及时间进度安排。}%
+      \midreport@emit{\NextStepsFile}{\NextSteps}%
+    \end{breakableformbox}%
+    \signatureblock
+  \fi
+}
+
+% =============================================================================
+% 11. 末页（无页码）：中期考核评审表 + 表 5（15x11）+ 嵌套表 6（2x4）
+% =============================================================================
+\newcommand{\Member}[3]{\unexpanded{#1 && #2 &&& #3 &&&& &\\}}
+
+% 表 5 第 15 行（Row 14）内的 2x4 考核结论嵌套子表（表格 6，严格对齐 §4.6）
+% 在表 5 外预构建 tblr 存入 savebox，既避免嵌套冲突又确保全部单元格严格水平垂直居中
+\newsavebox{\midreport@verdictbox}
+\newcommand{\buildpanelverdictbox}{%
+  \sbox{\midreport@verdictbox}{%
+    \begin{tblr}{
+      width=164mm,
+      hspan=minimal,
+      colspec={X[2278]X[2172]X[2683]X[2501]},
+      columns={c,m},
+      colsep=0pt,
+      rowsep=0pt,
+      hlines={.5bp},
+      vlines={.5bp},
+      row{1}={ht=8.3mm},
+      row{2}={ht=8.4mm},
+      cell{1}{1}={c=3}{font=\NormalFace\bfseries\sizebp{12}{15}},
+      cell{1}{4}={r=2}{font=\NormalFace\bfseries\sizebp{12}{15}},
+      cell{2}{1-3}={font=\NormalFace\sizebp{10.5}{14}},
+    }
+      \tickbox\PanelDecision{通过}\ 通过 &&& \tickbox\PanelDecision{不通过}\ 不通过 \\
+      \tickbox\PanelGrade{优秀}\ 优秀 & \tickbox\PanelGrade{良好}\ 良好 & \tickbox\PanelGrade{一般}\ 一般 & \\
+    \end{tblr}%
+  }%
+}
+
+\newcommand{\reviewblock}[4]{%
+  \hspace{2.5mm}\checkedblock{#1}{164mm}{#2}{%
+    \NormalFace\sizebp{10.5}{15.5}#3\par\vfill
+    \hfill\makebox[77mm][l]{#4}\par
+    \vspace{1.5mm}%
+    \hfill\blankdate\hspace*{7mm}\par
+  }%
+}
+
+\newcommand{\reviewpage}{%
+  \edef\Roster{\CommitteeRows}%
+  \buildpanelverdictbox
+  \thispagestyle{empty}%
+  {\centering\BlackFace\sizebp{16}{21}中国科学技术大学学术学位研究生学位论文中期考核评审表\par}%
+  \vspace{1.2mm}%
+  \noindent\makebox[\linewidth][c]{\begin{tblr}[expand=\Roster]{
+    width=170mm,
+    hspan=minimal,
+    colspec={X[1295]X[562]X[714]X[485]X[222]X[1111]X[1731]X[602]X[478]X[822]X[1618]},
+    columns={c,m},
+    colsep=0pt,
+    rowsep=0pt,
+    rows={ht=8.2mm},
+    hlines={.5bp},
+    vlines={.5bp},
+    hline{1,Z}={1.5bp},
+    vline{1,Z}={1.5bp},
+    row{1}={ht=7.94mm},
+    row{2,3}={ht=8.73mm},
+    row{7,8}={ht=8.05mm},
+    cell{1-3}{1}={font=\BlackFace},
+    cell{1}{2}={c=3}{},
+    cell{1}{5}={c=2}{font=\BlackFace},
+    cell{1}{7}={c=2}{},
+    cell{1}{9}={c=2}{font=\BlackFace},
+    cell{2,3}{2}={c=5}{},
+    cell{2,3}{7}={font=\BlackFace},
+    cell{2,3}{8}={c=4}{},
+    cell{4-6}{1}={c=3}{font=\BlackFace},
+    cell{4-6}{4}={c=8}{},
+    cell{7}{1}={c=11}{font=\BlackFace},
+    row{8}={font=\BlackFace},
+    cell{8-13}{1}={c=2}{},
+    cell{8-13}{3}={c=3}{},
+    cell{8-13}{6}={c=4}{},
+    cell{8-13}{10}={c=2}{},
+    cell{14,15}{1}={c=11}{l,m},
+    row{14}={ht=56.6mm},
+    row{15}={ht=66.4mm},
+  }
+    姓\quad 名 & \StudentName &&& 学\quad 号 && \StudentID && 性\quad 别 && \Gender \\
+    所在院系 & \Department &&&&& 学科、专业 & \Discipline &&& \\
+    研究方向 & \ResearchArea &&&&& 指导教师 & \Advisor &&& \\
+    学生类别 &&& \degreescenter &&&&&&& \\
+    拟撰写的学位论文题目 &&& \parbox{118mm}{\centering\sizebp{10.5}{13.5}\ChineseTitle} &&&&&&& \\
+    支持论文研究的科研项目 &&& \parbox{118mm}{\centering\sizebp{10.5}{13.5}\ResearchProject} &&&&&&& \\
+    中期考核评审组成员名单 &&&&&&&&&& \\
+    姓名 && 职称 &&& 工作单位 &&&& 签名 & \\
+    \Roster
+    \reviewblock{advisor}{54mm}{%
+      指导教师意见：\par\vspace{1mm}%
+      \ifdefempty{\AdvisorOpinion}{}{\hspace*{2em}\AdvisorOpinion}%
+    }{指导教师（主导师）签字：} &&&&&&&&&& \\
+    \reviewblock{panel}{64mm}{%
+      评审小组意见：（是否通过中期考核，是否需要修改等）\par\vspace{1mm}%
+      \ifdefempty{\PanelOpinion}{}{\hspace*{2em}\PanelOpinion\par}%
+      \vfill
+      \noindent\makebox[164mm][c]{\usebox{\midreport@verdictbox}}\par
+      \vspace{2mm}%
+    }{评审小组组长签字：} &&&&&&&&&& \\
+  \end{tblr}}\par
+}
+
+% =============================================================================
+% 12. 整份文档装配命令 \MakeMidReport
+% =============================================================================
+\newcommand{\formpage}[2]{\par\checkedblock{#1}{\textwidth}{\textheight}{#2}\clearpage}
+
+\newcommand{\MakeMidReport}{%
+  \sizebp{10.5}{16}%
+  % Section 1：封面 + 说明（隐藏罗马页码避免 hyperref 锚点冲突，无页码显示，严格各占 1 页）
+  \pagenumbering{roman}\pagestyle{empty}%
+  \formpage{cover}{\coverpage}%
+  \formpage{instructions}{\notespage}%
+  % Section 2：一、简况（阿拉伯数字页码从 1 开始，严格占 1 页）
+  \pagenumbering{arabic}\pagestyle{reportplain}\setcounter{page}{1}%
+  \formpage{overview}{\overviewpage}%
+  % Section 3：二、三、四及签名（strict 固定 2 页；long 自由跨页，页码连续顺延）
+  \ifstrictmode
+    \formpage{progress}{\progresspage}%
+    \formpage{results and signatures}{\resultspage}%
+  \else
+    \progresspage
+    \clearpage
+    \resultspage
+    \clearpage
+  \fi
+  % Section 4：中期考核评审表（独立末页，切换隐藏字母页码避免锚点冲突，无页码显示，严格占 1 页）
+  \pagenumbering{Alph}\pagestyle{empty}%
+  \formpage{review}{\reviewpage}%
+}

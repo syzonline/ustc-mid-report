@@ -1,0 +1,12 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,fontset=none]{ctexart}
+% 可选参数组合：
+%   排版模式：long（默认，支持 25-30 页长文跨页） / strict（严格 6 页定高空表/短表）
+%   字体方案：original（默认，原件同名 SimSun/SimHei/STXingkai/STKaiti/KaiTi_GB2312/Times New Roman，可执行 make fetch-fonts 一键拉取）
+%            / enhanced（纯开源高还原字库） / draft（TeX Live 内置 Fandol+Termes 兜底）
+%   提示语：  showprompts（默认，保留原件提示语） / hideprompts（隐藏原件提示语）
+\usepackage[long,original,showprompts]{midreport}
+\input{report}
+\begin{document}
+\MakeMidReport
+\end{document}

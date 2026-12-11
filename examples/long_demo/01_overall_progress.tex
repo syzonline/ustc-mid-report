@@ -1,0 +1,585 @@
+% =============================================================================
+% 01_overall_progress.tex：长文示例 — 二（一）总体进展情况（约 14–16 页）
+% 涵盖多级标题、数学推导、TikZ 矢量图、并排子图、booktabs 三线表、文献引用
+% =============================================================================
+
+\reportsubsec{1.1 学位论文整体架构与研究脉络}
+
+自开题报告通过以来，本课题严格围绕“超大规模城市轨道交通网络多尺度时空客流预测与分布无关不确定性量化”这一核心主线稳步推进。学位论文整体规划为六章，各章之间遵循“问题抽象与数据底座 $\rightarrow$ 多尺度确定性点预测 $\rightarrow$ 非平稳分布无关不确定性量化 $\rightarrow$ 低延迟在线部署与突发事件迁移 $\rightarrow$ 综合实证与总结”的递进逻辑。截至中期考核时间节点，论文第一章至第四章的主体研究工作与实验验证已基本完成，第五章的在线轻量推理架构已完成原型验证，整体完成进度达到约 70\%。
+
+在理论层面，面向传统时空图神经网络在长程依赖建模与跨层级一致性方面的固有缺陷\cite{kipf2017semi,wu2020connecting}，本研究系统梳理了城市轨道交通路网中“站台进出站客流—区间断面客流—线路汇总客流—全网总客流”的四级聚合结构，提出了带代数一致性约束的端到端表征学习范式。在不确定性建模方面，结合共形分位数回归\cite{romano2019conformalized}与在线凸优化理论，突破了经典共形预测依赖样本可交换性（Exchangeability）假设的理论瓶颈，将其拓展至具有显著周期漂移与突发冲击的真实交通时间序列场景\cite{li2024multiscale,chen2023spatiotemporal}。
+
+\begin{reportfigure}[68mm]
+  \begin{tikzpicture}[
+    node distance=6mm and 8mm,
+    box/.style={draw=black, line width=0.6pt, rectangle, rounded corners=2pt,
+      align=center, font=\sizebp{9}{13}, minimum height=10mm, inner sep=4pt, fill=black!3},
+    hl/.style={draw=black, line width=0.8pt, rectangle, rounded corners=2pt,
+      align=center, font=\sizebp{9}{13}\bfseries, minimum height=10mm, inner sep=4pt, fill=black!8},
+    arr/.style={->, >=stealth, line width=0.7pt}
+  ]
+    \node[box, minimum width=138mm] (data) {多源时空数据底座：AFC 刷卡流水 / 路网拓扑图 / 气象与节假日日历 / 突发事件日志};
+    \node[hl, below=7mm of data, xshift=-47mm, minimum width=42mm] (m1) {研究内容一（已完成）\\多尺度异构时空图网络\\MS-HSTGNN};
+    \node[hl, below=7mm of data, minimum width=42mm] (m2) {研究内容二（已完成）\\分层在线共形校准\\HS-ACQR};
+    \node[box, below=7mm of data, xshift=47mm, minimum width=42mm] (m3) {研究内容三（进行中）\\稀疏低秩加速与\\极端事件鲁棒迁移};
+    \node[box, below=7mm of m2, minimum width=138mm] (app) {综合实证平台与工程验证：京/沪/合三城千万级刷卡数据集 + 毫秒级预警原型系统};
+    \draw[arr] (data.south -| m1.north) -- (m1.north);
+    \draw[arr] (data.south) -- (m2.north);
+    \draw[arr] (data.south -| m3.north) -- (m3.north);
+    \draw[arr] (m1.east) -- (m2.west);
+    \draw[arr] (m2.east) -- (m3.west);
+    \draw[arr] (m1.south) -- (app.north -| m1.south);
+    \draw[arr] (m2.south) -- (app.north);
+    \draw[arr] (m3.south) -- (app.north -| m3.south);
+  \end{tikzpicture}
+  \caption{博士学位论文三项核心研究内容与技术演进路线图}\label{fig:overall-arch}
+\end{reportfigure}
+
+如图~\ref{fig:overall-arch} 所示，研究内容一为整个预测体系提供高精度且跨尺度代数一致的多步预测分布基础；研究内容二在此基础上构建非参数、有限样本覆盖率可证明的自适应预测区间；研究内容三进一步解决超大规模节点扩展时的算力开销以及突发客流冲击下的模型迁移问题。三项研究环环相扣，共同构成完整的学位论文理论与方法体系。
+
+\begin{reporttable}[48mm]
+  \caption{学位论文各章节规划与中期完成度统计}\label{tab:chapter-status}
+  \begin{tabular}{cp{52mm}p{38mm}cc}
+    \toprule
+    章节 & 章节拟定题目 & 核心任务 & 当前状态 & 完成比例 \\
+    \midrule
+    第一章 & 绪论与国内外研究现状综述 & 文献梳理与问题界定 & 初稿完成 & 95\% \\
+    第二章 & 多源轨道交通时空数据基准与表征分析 & 三城数据清洗与特征体系 & 全部完成 & 100\% \\
+    第三章 & 多尺度异构时空图神经网络与层级一致预测 & 理论建模与三城对比实验 & 论文录用 & 100\% \\
+    第四章 & 非平稳分布偏移下的分层在线共形不确定性量化 & 覆盖定理证明与校准实验 & 论文在审 & 90\% \\
+    第五章 & 稀疏低秩实时推理与极端突发事件鲁棒迁移 & 轻量化引擎与小样本迁移 & 原型验证 & 45\% \\
+    第六章 & 全文总结与未来工作展望 & 统稿整合与结论提炼 & 尚未启动 & 0\% \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+各章节的具体进度分布见表~\ref{tab:chapter-status}。除理论建模和算法实现外，本阶段还同步完成了多城市高分辨率轨道交通基准数据集的规范化清洗、匿名化脱敏与统一评测脚本建设，为后续所有消融实验和跨城迁移验证奠定了可复现的数据与工程基础。
+
+\reportsubsec{1.2 核心数据基准构建与多尺度时空统计特性分析}
+
+高质量的数据底座是验证复杂时空预测模型有效性的前提。围绕研究需要，本课题系统整理并预处理了三座代表性城市轨道交通系统的脱敏自动售检票（AFC）刷卡数据与配套外部上下文数据，时间跨度覆盖完整四季与多个法定节假日周期，总刷卡记录规模超过 24 亿条。在数据预处理流水线中，针对刷卡终端时钟漂移、单边缺失刷卡、异常滞留以及换乘通道重复计费等四类常见脏数据问题，设计了基于行程时间核密度估计与站点连通拓扑约束的自动清洗规则，将无效样本率由原始的 3.18\% 降至 0.04\% 以下。
+
+\begin{reporttable}[45mm]
+  \caption{本课题构建的三城市轨道交通多尺度基准数据集统计概览}\label{tab:datasets}
+  \begin{tabular}{lccccc}
+    \toprule
+    数据集代号 & 线路数 & 站点数 $N$ & 时间跨度 & 采样粒度（分钟） & 有效记录量（亿条） \\
+    \midrule
+    Metro-A（超大路网） & 24 & 428 & 2022.01--2023.12 & 5 / 15 / 30 & 14.62 \\
+    Metro-B（高密换乘） & 19 & 365 & 2022.06--2023.12 & 5 / 15 / 30 & 7.45 \\
+    Metro-C（成长型网） & 6  & 142 & 2023.01--2024.06 & 5 / 15 / 30 & 2.38 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+在表~\ref{tab:datasets} 所示的三个数据集上，进一步对不同空间尺度与时间粒度的客流序列开展了谱分析、长尾厚尾检验以及空间自相关系数测算，提炼出三条直接指导后续模型结构设计的关键经验规律：
+
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{跨尺度方差结构不对称性}：在 5 分钟细粒度下，单个末端郊区站点的客流信噪比显著偏低（日均变异系数达到 0.46），但在聚合至线路层级或路网层级后，随机噪声相互抵消而周期趋势占绝对主导（变异系数降至 0.11）。若独立训练各层级预测器，自下而上简单加和会累积系统偏差，而自上而下按固定比例分摊又会抹杀局部突变信号。
+  \item \textbf{异构空间关联的时变切换特性}：轨道交通站点间不仅存在物理轨道相邻关系，还存在由通勤起讫点（OD）决定的强功能相似性与跨线换乘传导关系。工作日早高峰期间，外围居住区站点与核心商务区站点之间的长距离功能相关性强度超过物理邻接相关性的 1.8 倍；而在晚间平峰与周末时段，空间相关性则迅速收缩至局部商圈与交通枢纽周边。
+  \item \textbf{显著的异方差与分布偏移特性}：通过对工作日、双休日、暴雨预警日及大型演出散场时段进行双样本检验发现，客流预测残差既不满足高斯同方差假设，也不满足时间可交换假设。尤其在节假日前夕晚高峰，残差 95\% 分位数膨胀至常规工作日的 2.7 至 4.1 倍，导致静态固定宽度区间覆盖率急剧跌落至 68\% 以下。
+\end{enumerate}
+
+\reportsubsec{1.3 研究内容一：多尺度异构时空图神经网络（MS-HSTGNN）}
+
+\reportsubsubsec{（1）多尺度层次结构的形式化定义}
+
+令轨道交通路网的底层站点集合为 $\mathcal{V}_0 = \{1,2,\dots,N_0\}$，线路集合为 $\mathcal{V}_1$，全网根节点为 $\mathcal{V}_2$。在任意离散时间步 $t \in \mathbb{Z}_+$，底层各站点的进出站客流观测向量记为 $\mathbf{y}_t^{(0)} \in \mathbb{R}^{N_0}$。全层级聚合向量 $\mathbf{y}_t \in \mathbb{R}^{M}$（其中 $M = N_0 + |\mathcal{V}_1| + 1$）与底层向量之间满足严格的线性汇总矩阵约束：
+\begin{equation}\label{eq:hierarchy}
+  \mathbf{y}_t = \mathbf{S}\,\mathbf{y}_t^{(0)}, \qquad
+  \mathbf{S} = \begin{bmatrix} \mathbf{I}_{N_0} \\ \mathbf{A}_{\text{line}} \\ \mathbf{1}_{N_0}^{\top} \end{bmatrix} \in \{0,1\}^{M \times N_0},
+\end{equation}
+其中 $\mathbf{A}_{\text{line}} \in \{0,1\}^{|\mathcal{V}_1|\times N_0}$ 刻画站点到线路的归属关系（对于多线换乘站，按分线换乘闸机统计归属权重进行归一化分解，确保每列和恒等于 1）。给定过去 $P$ 个时间步的历史观测张量 $\mathcal{X}_{t-P+1:t} \in \mathbb{R}^{P \times N_0 \times C}$ 及外部上下文特征 $\mathbf{E}_{t+1:t+H}$（包括天气、节假日编码与时段周期特征），多尺度预测的目标是同时输出未来 $H$ 步各层级的预测值 $\widehat{\mathbf{Y}}_{t+1:t+H} \in \mathbb{R}^{H \times M}$，且满足精确代数一致性 $\widehat{\mathbf{y}}_{t+h} = \mathbf{S}\widehat{\mathbf{y}}_{t+h}^{(0)}$。
+
+\reportsubsubsec{（2）异构时空图卷积与跨尺度双向交互机制}
+
+为同时捕捉物理邻接、OD 流量传导与功能语义相似三类异构空间依赖，本研究构建了三视图自适应图学习模块。给定节点 $i$ 的动态时空嵌入 $\mathbf{h}_i^{(l)} \in \mathbb{R}^d$，三类视图的归一化邻接矩阵分别由静态物理图 $\widetilde{\mathbf{A}}_{\text{phy}}$、滑动窗口 OD 转移概率图 $\widetilde{\mathbf{A}}_{\text{od}}^{(t)}$ 以及可微语义注意力图 $\widetilde{\mathbf{A}}_{\text{sem}}^{(t)}$ 组成，其中语义视图采用低秩双线性投影生成以降低显存开销：
+\begin{equation}\label{eq:sem-graph}
+  \widetilde{\mathbf{A}}_{\text{sem}}^{(t)} = \mathrm{Softmax}\!\left(\mathrm{ReLU}\!\left(\frac{(\mathbf{H}_t \mathbf{W}_q)(\mathbf{H}_t \mathbf{W}_k)^{\top}}{\sqrt{d_r}} + \mathbf{B}_{\text{dist}}\right)\right),
+\end{equation}
+式~\eqref{eq:sem-graph} 中 $\mathbf{W}_q, \mathbf{W}_k \in \mathbb{R}^{d \times d_r}$ 且投影秩 $d_r \ll d$，$\mathbf{B}_{\text{dist}}$ 为基于轨道最短路径跳数的相对位置偏置矩阵。在此基础上，第 $l$ 层多视图时空消息传递结合多尺度膨胀时间卷积（Dilated TCN）与多头时间自注意力\cite{vaswani2017attention}，形成融合更新方程：
+\begin{align}
+  \mathbf{Z}_t^{(l)} &= \sum_{v \in \{\text{phy},\,\text{od},\,\text{sem}\}} \alpha_{t,v}^{(l)} \cdot \sigma\!\left(\widetilde{\mathbf{A}}_v^{(t)} \mathbf{H}_t^{(l-1)} \mathbf{W}_v^{(l)}\right), \label{eq:spatial-agg} \\
+  \mathbf{H}_t^{(l)} &= \mathrm{LayerNorm}\!\left(\mathbf{H}_t^{(l-1)} + \mathrm{GatedTCN}\!\left(\mathbf{Z}_t^{(l)}\right) + \mathrm{TemporalAttn}\!\left(\mathbf{Z}_t^{(l)}, \mathbf{E}_t\right)\right), \label{eq:temporal-agg}
+\end{align}
+其中门控权重 $\alpha_{t,v}^{(l)} = \mathrm{Softmax}(\mathbf{w}_g^{\top} [\mathbf{e}_t \,\|\, \mathrm{Pool}(\mathbf{H}_t^{(l-1)})])_v$ 依据当前时段与上下文状态动态调整三种空间视图的贡献度。
+
+进一步地，在站点层与线路层之间引入自下而上的注意力池化聚合算子与自上而下的残差门控广播算子，使高噪声站点能够借助所属线路的宏观趋势抑制局部毛刺，而线路级表征又能及时感知关键换乘枢纽的突发性进站激增。
+
+\reportsubsubsec{（3）可微广义最小二乘层级协调层（Diff-MinT）}
+
+传统层级预测往往采用两阶段后处理方式，即先独立产出不协调的原始预测 $\widetilde{\mathbf{y}}_{t+h} \in \mathbb{R}^M$，再在推理阶段做最小迹（MinT）投影。然而两阶段分离训练导致神经网络梯度无法感知投影算子的误差再分配效应。为此，我们将加权广义最小二乘协调投影直接嵌入网络末端作为端到端可微层：
+\begin{equation}\label{eq:mint-proj}
+  \widehat{\mathbf{y}}_{t+h} = \mathbf{S}\!\left(\mathbf{S}^{\top}\boldsymbol{\Sigma}_h^{-1}\mathbf{S}\right)^{-1}\mathbf{S}^{\top}\boldsymbol{\Sigma}_h^{-1}\,\widetilde{\mathbf{y}}_{t+h} = \mathbf{P}_h\,\widetilde{\mathbf{y}}_{t+h},
+\end{equation}
+其中 $\boldsymbol{\Sigma}_h \in \mathbb{R}^{M \times M}$ 采用收缩结构化协方差参数化 $\boldsymbol{\Sigma}_h = \mathrm{diag}(\boldsymbol{\sigma}_h^2) + \mathbf{U}_h \mathbf{U}_h^{\top}$（$\mathbf{U}_h \in \mathbb{R}^{M \times r}$）。利用 Sherman--Morrison--Woodbury 矩阵求逆恒等式，式~\eqref{eq:mint-proj} 中的求逆复杂度由 $O(M^3)$ 显著降至 $O(M r^2)$，且在反向传播过程中能够将高层级聚合损失梯度精确回传至底层异构图卷积参数。训练阶段采用多尺度联合 Huber--Pinball 复合目标函数：
+\begin{equation}\label{eq:joint-loss}
+  \mathcal{L}_{\text{MS}} = \sum_{h=1}^{H} \sum_{k=0}^{2} \lambda_k \left[ \mathcal{L}_{\delta}\!\left(\widehat{\mathbf{y}}_{t+h}^{(k)}, \mathbf{y}_{t+h}^{(k)}\right) + \gamma \sum_{\tau \in \mathcal{Q}} \rho_{\tau}\!\left(\mathbf{y}_{t+h}^{(k)} - \widehat{\mathbf{q}}_{t+h,\tau}^{(k)}\right) \right],
+\end{equation}
+其中 $\rho_{\tau}(u) = u(\tau - \mathbb{I}\{u < 0\})$ 为分位数检验函数，$\mathcal{Q} = \{0.05, 0.10, 0.50, 0.90, 0.95\}$ 为预设分位点集合，为下一节的共形区间校准直接提供高质量条件分位数初值。
+
+\reportsubsubsec{（4）三城市基准实验与消融验证结果}
+
+在 Metro-A、Metro-B 与 Metro-C 三个真实基准数据集上，按时间严格划分为 70\% 训练集、15\% 验证集与 15\% 测试集（测试集涵盖国庆/元旦长假及两次强降雨过程），对比了 7 类代表性基线模型，包括统计模型（VAR）、循环时空网络（DCRNN）、自适应图网络（Graph WaveNet、MTGNN\cite{wu2020connecting}）、时空变换器（STAEformer、PDFormer）以及两阶段协调基线（STAEformer+MinT）。
+
+\begin{reporttable}[56mm]
+  \caption{不同模型在三城市基准数据集 15 分钟粒度（未来 12 步平均）的多尺度点预测精度对比}\label{tab:point-exp}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \multirow{2}{*}{对比方法} & \multicolumn{2}{c}{Metro-A（站点 / 路网）} & \multicolumn{2}{c}{Metro-B（站点 / 路网）} & \multicolumn{2}{c}{Metro-C（站点 / 路网）} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+     & MAE & RMSE & MAE & RMSE & MAE & RMSE \\
+    \midrule
+    VAR              & 26.4 / 1945 & 44.8 / 3120 & 23.1 / 1512 & 38.9 / 2438 & 14.2 / 492 & 24.1 / 784 \\
+    DCRNN            & 19.7 / 1384 & 33.6 / 2295 & 17.5 / 1106 & 29.8 / 1842 & 10.6 / 348 & 18.2 / 579 \\
+    Graph WaveNet    & 18.5 / 1296 & 31.8 / 2168 & 16.4 / 1028 & 28.1 / 1725 & 9.9 / 326  & 17.1 / 541 \\
+    MTGNN            & 18.1 / 1252 & 31.1 / 2094 & 16.0 / 994  & 27.4 / 1668 & 9.6 / 315  & 16.5 / 519 \\
+    PDFormer         & 17.2 / 1198 & 29.7 / 1986 & 15.2 / 942  & 26.1 / 1590 & 9.1 / 298  & 15.8 / 496 \\
+    STAEformer       & 16.9 / 1175 & 29.1 / 1942 & 14.9 / 926  & 25.6 / 1554 & 8.9 / 291  & 15.4 / 485 \\
+    STAEformer+MinT  & 16.6 / 1124 & 28.6 / 1846 & 14.6 / 889  & 25.1 / 1482 & 8.7 / 278  & 15.1 / 462 \\
+    \textbf{MS-HSTGNN（本文）} & \textbf{15.4 / 1018} & \textbf{26.6 / 1721} & \textbf{13.5 / 806} & \textbf{23.3 / 1368} & \textbf{8.1 / 251} & \textbf{14.0 / 418} \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+表~\ref{tab:point-exp} 的系统实验表明：相比最强单尺度基线 STAEformer，本文提出的 MS-HSTGNN 在 Metro-A 上将站点级与路网级 RMSE 分别降低了 8.6\% 与 11.4\%，同时保证跨层级加和残差严格为零（数值精度 $< 10^{-6}$）。在 Metro-B 和 Metro-C 上同样观察到一致的显著收益，尤其在换乘枢纽站与高峰爬坡阶段提升最为突出。
+
+\begin{reportfigure}[66mm]
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80]
+      \draw[->] (0,0) -- (6.0,0) node[below,yshift=-1mm,font=\sizebp{8}{10}] {步长 $h$};
+      \draw[->] (0,0) -- (0,4.5) node[above,font=\sizebp{8}{10}] {RMSE};
+      \foreach \x/\lbl in {1/3,2/6,3/9,4/12,5/15}
+        \draw (\x,0) -- (\x,-0.08) node[below,font=\sizebp{8}{10}] {\lbl};
+      \foreach \y/\lbl in {1/20,2/25,3/30,4/35}
+        \draw (0,\y) -- (-0.08,\y) node[left,font=\sizebp{8}{10}] {\lbl};
+      \draw[dashed, thick] (1,1.7) -- (2,2.35) -- (3,2.95) -- (4,3.45) -- (5,3.88);
+      \draw[dotted, thick] (1,1.45) -- (2,2.05) -- (3,2.55) -- (4,2.98) -- (5,3.35);
+      \draw[solid, very thick] (1,1.15) -- (2,1.62) -- (3,2.08) -- (4,2.48) -- (5,2.78);
+      \foreach \x/\y in {1/1.15,2/1.62,3/2.08,4/2.48,5/2.78} \fill (\x,\y) circle (1.8pt);
+      \node[anchor=west,font=\sizebp{7.5}{10}] at (0.3,4.05) {--- MS-HSTGNN};
+      \node[anchor=west,font=\sizebp{7.5}{10}] at (0.3,3.62) {$\cdots$ STAEformer};
+      \node[anchor=west,font=\sizebp{7.5}{10}] at (0.3,3.20) {- - Graph WaveNet};
+    \end{tikzpicture}
+    \subcaption{Metro-A 多步预测误差随步长演化}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80]
+      \draw[->] (0,0) -- (6.0,0);
+      \draw[->] (0,0) -- (0,4.5) node[above,font=\sizebp{8}{10}] {站点 RMSE};
+      \foreach \y/\lbl in {1/24,2/26,3/28,4/30}
+        \draw (0,\y) -- (-0.08,\y) node[left,font=\sizebp{8}{10}] {\lbl};
+      \draw[fill=black!15] (0.5,0) rectangle (1.3,3.55);
+      \draw[fill=black!25] (1.8,0) rectangle (2.6,3.10);
+      \draw[fill=black!35] (3.1,0) rectangle (3.9,2.85);
+      \draw[fill=black!55] (4.4,0) rectangle (5.2,2.30);
+      \node[below,font=\sizebp{7.2}{9}] at (0.9,-0.08) {w/o OD};
+      \node[below,font=\sizebp{7.2}{9}] at (2.2,-0.08) {w/o Sem};
+      \node[below,font=\sizebp{7.2}{9}] at (3.5,-0.08) {w/o MinT};
+      \node[below,font=\sizebp{7.2}{9}] at (4.8,-0.08) {完整模型};
+      \node[above,font=\sizebp{7.5}{9}] at (0.9,3.55) {29.1};
+      \node[above,font=\sizebp{7.5}{9}] at (2.2,3.10) {28.2};
+      \node[above,font=\sizebp{7.5}{9}] at (3.5,2.85) {27.7};
+      \node[above,font=\sizebp{7.5}{9}] at (4.8,2.30) {26.6};
+    \end{tikzpicture}
+    \subcaption{Metro-A 关键模块消融实验对比}
+  \end{subfigure}
+  \caption{MS-HSTGNN 多步预测稳定性分析与关键架构模块消融验证}\label{fig:ablation-m1}
+\end{reportfigure}
+
+从图~\ref{fig:ablation-m1} 可以看出，随着预测步长由 3 步（15 分钟）延展至 15 步（75 分钟），基线模型的误差增长斜率明显更陡，而 MS-HSTGNN 借助跨层级双向信息约束有效抑制了长步长误差发散。消融实验进一步证实：移除动态 OD 视图导致 RMSE 上升 2.5 个点，移除语义视图导致 RMSE 上升 1.6 个点，移除端到端 Diff-MinT 层不仅使 RMSE 上升 1.1 个点，还使路网聚合一致性误差飙升至 4.3\%。
+
+\reportsubsec{1.4 研究内容二：非平稳偏移下的分层在线共形校准（HS-ACQR）}
+
+\reportsubsubsec{（1）问题动机与非可交换场景下的理论缺口}
+
+在城市轨道交通实际运营管理中，调度部门不仅关心“下一刻预计进站多少人”，更关心“客流以 90\% 或 95\% 置信度不会超过的临界上限是多少”，以此触发限流、加开临客或公交接驳预案。现有深度学习区间预测技术主要分为三类：蒙特卡洛 Dropout 与深度集成（Deep Ensemble）依赖隐式分布近似，在分布外样本上普遍存在过度自信现象；直接分位数回归（Quantile Regression）虽无需分布假设，但在有限样本及非平稳场景下无法提供严格的经验覆盖保证；标准分割共形预测（Split Conformal Prediction）\cite{romano2019conformalized} 则以数据可交换性为前提，一旦客流在节假日或恶劣天气下发生结构性偏移，固定校准阈值将产生系统性漏报。
+
+\reportsubsubsec{（2）局部状态加权非一致性分数与在线自适应校准}
+
+基于 MS-HSTGNN 输出的条件低分位与高分位估计 $[\widehat{q}_{t,\alpha/2}^{(i)}, \widehat{q}_{t,1-\alpha/2}^{(i)}]$，我们为层级节点 $i$ 定义局部波动率归一化的双向非一致性分数（Locally Normalized Nonconformity Score）：
+\begin{equation}\label{eq:nc-score}
+  s_t^{(i)} = \frac{\max\!\left(\widehat{q}_{t,\alpha/2}^{(i)} - y_t^{(i)},\; y_t^{(i)} - \widehat{q}_{t,1-\alpha/2}^{(i)}\right)}{\widehat{\omega}_t^{(i)} + \epsilon},
+\end{equation}
+其中 $\widehat{\omega}_t^{(i)} = \max(\widehat{q}_{t,1-\alpha/2}^{(i)} - \widehat{q}_{t,\alpha/2}^{(i)},\, \omega_{\min})$ 为条件离散度归一化因子，$\epsilon > 0$ 为数值稳定项。针对时间序列非平稳演化特征，在长度为 $W$ 的滚动校准窗口内引入指数衰减与上下文核相似加权分布：
+\begin{equation}\label{eq:weighted-dist}
+  \widehat{F}_{t}^{(i)}(s) = \sum_{\tau=t-W}^{t-1} \widetilde{w}_{t,\tau}^{(i)}\, \mathbb{I}\!\left\{s_{\tau}^{(i)} \le s\right\}, \qquad
+  \widetilde{w}_{t,\tau}^{(i)} \propto \rho^{\,t-\tau} \cdot \exp\!\left(-\frac{\|\mathbf{e}_t - \mathbf{e}_{\tau}\|_2^2}{2\sigma_e^2}\right),
+\end{equation}
+其中衰减因子 $\rho \in (0,1]$ 控制对近期分布偏移的敏感程度，高斯核项赋予相似日期类型（例如同为周五晚高峰或同为雨天）的历史残差更高权重。为消除任意对抗性漂移带来的累积欠覆盖，在每一步获得真实观测后，维护动态名义误覆盖水平 $\alpha_t^{(i)}$ 并按二阶自适应步长规则更新：
+\begin{align}
+  \mathrm{err}_t^{(i)} &= \mathbb{I}\!\left\{ y_t^{(i)} \notin \mathcal{C}_t^{(i)} \right\}, \qquad
+  \mathcal{C}_t^{(i)} = \left[\widehat{q}_{t,\alpha/2}^{(i)} - \widehat{Q}_t^{(i)}\widehat{\omega}_t^{(i)},\; \widehat{q}_{t,1-\alpha/2}^{(i)} + \widehat{Q}_t^{(i)}\widehat{\omega}_t^{(i)}\right], \label{eq:conf-int} \\
+  \alpha_{t+1}^{(i)} &= \Pi_{[0,1]}\!\left(\alpha_t^{(i)} + \eta_t^{(i)}\left(\alpha - \mathrm{err}_t^{(i)}\right)\right), \qquad
+  \widehat{Q}_t^{(i)} = \mathrm{Quantile}_{1-\alpha_t^{(i)}}\!\left(\widehat{F}_t^{(i)}\right), \label{eq:aci-update}
+\end{align}
+其中自适应步长 $\eta_t^{(i)} = \eta_0 \cdot (1 + \beta \cdot D_{\text{JS}}(\widehat{p}_t \,\|\, \widehat{p}_{t-W}))$ 随当前滑动窗口残差分布的 Jensen--Shannon 散度自动放大：当系统平稳运行时保持较小步长以抑制区间宽度抖动，而当检测到节假日或强降水引发分布突变时迅速增大步长以缩短覆盖率恢复时间。
+
+\reportsubsubsec{（3）跨尺度相容校准与理论覆盖保证}
+
+若对站点、线路和路网分别独立构造预测区间，则各站点区间上下界之和可能显著偏离路网级预测区间，给跨层级协同决策带来逻辑矛盾。为此，在 HS-ACQR 框架中进一步引入层级嵌套约束修正：利用底层站点校准残差的联合经验 Copula 估计跨站相关性，在线路与路网层级施加与底层联合分布相容的 Bonferroni--Simes 校正。
+
+在理论性质方面，本阶段严格证明了以下两条核心定理（完整证明已写入论文第四章附录并形成期刊投稿手稿）：
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{定理 1（任意非平稳序列下的渐近长期覆盖保证）}：设步长序列满足 $0 < \eta_{\min} \le \eta_t^{(i)} \le \eta_{\max} < \infty$，则对于任意有界且可能存在非平稳分布偏移的时间序列 $\{y_t^{(i)}\}_{t=1}^T$，HS-ACQR 生成的预测区间序列满足
+  \begin{equation}\label{eq:cov-bound}
+    \left| \frac{1}{T}\sum_{t=1}^{T} \mathrm{err}_t^{(i)} - \alpha \right| \le \frac{1 + \eta_{\max}}{T\,\eta_{\min}} + \frac{1}{T}\sum_{t=1}^{T-1}\left|\frac{1}{\eta_{t+1}^{(i)}} - \frac{1}{\eta_t^{(i)}}\right|,
+  \end{equation}
+  当步长变化总变差满足次线性增长 $V_T = o(T)$ 时，长期经验覆盖率以 $O(T^{-1} + V_T/T)$ 速率收敛至目标名义水平 $1-\alpha$。
+  \item \textbf{定理 2（局部平稳段内的条件区间效率界）}：若条件分位数估计器在局部平稳区间内的 $L_2$ 估计误差有界于 $\varepsilon_q$，则 HS-ACQR 的期望区间宽度与真实神谕（Oracle）最短条件覆盖区间宽度之差至多为 $O(\varepsilon_q + W^{-1/2}\sqrt{\log W})$，确保在满足高可靠覆盖的前提下不会以过度保守的宽区间为代价。
+\end{enumerate}
+
+\reportsubsubsec{（4）不确定性量化综合实验评估}
+
+在名义置信水平 $1-\alpha = 90\%$ 条件下，分别在常规工作日、节假日/恶劣天气偏移子集以及全测试集上，将 HS-ACQR 与 Deep Ensemble、MC-Dropout、MQ-RNN 分位数回归、标准 CQR\cite{romano2019conformalized}、经典 ACI 及 AgACI 进行全面比较，核心评测指标包括经验覆盖率（PICP，越接近 90\% 越好）、归一化平均区间宽度（MPIW，越窄越好）与 Winkler 综合区间评分（越低越好）。
+
+\begin{reporttable}[54mm]
+  \caption{90\% 名义置信水平下不同不确定性量化方法在 Metro-A 全测试集与偏移子集上的表现对比}\label{tab:uq-exp}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \multirow{2}{*}{不确定性量化方法} & \multicolumn{3}{c}{全测试集（常规+偏移）} & \multicolumn{3}{c}{节假日与暴雨偏移子集} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+     & PICP (\%) & MPIW & Winkler & PICP (\%) & MPIW & Winkler \\
+    \midrule
+    MC-Dropout      & 76.4 & 48.2 & 124.6 & 59.8 & 51.3 & 218.5 \\
+    Deep Ensemble   & 81.9 & 53.7 & 105.2 & 66.2 & 57.1 & 184.3 \\
+    Quantile Reg.   & 84.5 & 55.9 & 96.8  & 71.4 & 60.4 & 162.7 \\
+    Split CQR       & 88.2 & 61.3 & 89.4  & 74.6 & 62.1 & 149.8 \\
+    Standard ACI    & 89.7 & 66.8 & 87.1  & 84.9 & 78.5 & 126.4 \\
+    AgACI           & 90.1 & 63.4 & 83.6  & 86.8 & 74.2 & 118.9 \\
+    \textbf{HS-ACQR（本文）} & \textbf{90.2} & \textbf{56.8} & \textbf{74.5} & \textbf{89.4} & \textbf{65.1} & \textbf{96.2} \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+由表~\ref{tab:uq-exp} 结果可见：深度集成和普通分位数回归在节假日与强降雨偏移子集上覆盖率分别骤降至 66.2\% 与 71.4\%，存在严重安全预警漏报隐患；标准 Split CQR 因依赖静态校准集，在偏移子集上仅达到 74.6\%；Standard ACI 虽能将整体覆盖率拉回 89.7\%，但由于固定步长响应迟缓且缺乏上下文核加权，导致偏移期的区间宽度显著膨胀至 78.5。相比之下，本文提出的 HS-ACQR 在偏移子集上将覆盖率稳定维持在 89.4\%（与 90\% 目标偏差仅 0.6\%），同时区间宽度较 Standard ACI 收窄 17.1\%，Winkler 综合评分最优。
+
+\begin{reportfigure}[62mm]
+  \begin{tikzpicture}[scale=0.92]
+    \draw[->] (0,0) -- (12.2,0) node[below,font=\sizebp{8.5}{11}] {测试时段（天）};
+    \draw[->] (0,0) -- (0,4.5) node[left,font=\sizebp{8.5}{11}] {滑动覆盖率 (\%)};
+    % 偏移阴影区
+    \fill[black!8] (4.8,0) rectangle (7.6,4.2);
+    \node[font=\sizebp{8}{10}] at (6.2,3.95) {国庆+暴雨偏移期};
+    % 坐标刻度
+    \foreach \x/\lbl in {1/5,3/15,5/25,7/35,9/45,11/55}
+      \draw (\x,0) -- (\x,-0.08) node[below,font=\sizebp{8}{10}] {\lbl};
+    \foreach \y/\lbl in {1/65,2/75,3/85,3.5/90,4/95}
+      \draw (0,\y) -- (-0.08,\y) node[left,font=\sizebp{8}{10}] {\lbl};
+    % 90% 名义基准线
+    \draw[thin, black!50, dashdotted] (0,3.5) -- (12.0,3.5);
+    % Split CQR 曲线
+    \draw[dashed, thick] (0.5,3.4) -- (2.0,3.45) -- (4.0,3.35) -- (5.2,2.15) -- (6.2,1.85) -- (7.2,2.05) -- (8.4,3.15) -- (10.0,3.38) -- (11.5,3.40);
+    % Standard ACI 曲线
+    \draw[dotted, thick] (0.5,3.48) -- (2.0,3.52) -- (4.0,3.46) -- (5.2,2.72) -- (6.2,3.12) -- (7.2,3.35) -- (8.4,3.78) -- (10.0,3.55) -- (11.5,3.48);
+    % HS-ACQR 曲线
+    \draw[solid, very thick] (0.5,3.50) -- (2.0,3.53) -- (4.0,3.49) -- (5.2,3.26) -- (6.2,3.45) -- (7.2,3.48) -- (8.4,3.56) -- (10.0,3.51) -- (11.5,3.52);
+    % 图例
+    \draw[solid, very thick] (0.6,1.15) -- (1.4,1.15) node[right,font=\sizebp{8}{10}] {HS-ACQR（本文）};
+    \draw[dotted, thick] (0.6,0.75) -- (1.4,0.75) node[right,font=\sizebp{8}{10}] {Standard ACI};
+    \draw[dashed, thick] (0.6,0.35) -- (1.4,0.35) node[right,font=\sizebp{8}{10}] {Split CQR};
+  \end{tikzpicture}
+  \caption{不同方法在连续 60 天测试窗口（含分布偏移期）内的 24 小时滑动经验覆盖率动态轨迹}\label{fig:cov-traj}
+\end{reportfigure}
+
+图~\ref{fig:cov-traj} 直观呈现了进入国庆与强暴雨叠加偏移期后的动态响应过程：Split CQR 出现长达十余天的持续欠覆盖；Standard ACI 需 48 小时以上才能逐步爬升回目标线，且偏移结束后出现明显过冲（过度保守）；HS-ACQR 依靠散度驱动的自适应步长与上下文核加权，在偏移发生 6 小时内即迅速完成区间重校准，且偏移结束后迅速回落恢复紧凑宽度。
+
+\reportsubsec{1.5 研究内容三前期进展：稀疏低秩加速与实时原型验证}
+
+针对超大规模城市路网（节点数 $N \ge 400$ 且未来多城市扩网后将超过 $1000$ 节点）在线推理时全连接语义图计算的 $O(N^2)$ 瓶颈，本阶段已启动研究内容三的算法设计与工程原型验证工作。初步提出了基于锚点诱导低秩核（Anchor-Induced Low-Rank Attention）的动态稀疏图重构方法，引入 $K \ll N$ 个可学习的路网功能锚点（如核心商务区、高铁枢纽、高校聚集区等潜在功能簇中心），将节点间成对消息传递分解为“节点 $\rightarrow$ 锚点聚合 $\rightarrow$ 节点广播”两步线性复杂度操作：
+\begin{equation}\label{eq:anchor-attn}
+  \mathbf{U}_t = \mathrm{Softmax}\!\left(\frac{\mathbf{Q}_t \mathbf{A}_{\text{anc}}^{\top}}{\sqrt{d_r}}\right) \in \mathbb{R}^{N \times K}, \qquad
+  \widehat{\mathbf{Z}}_t = \mathbf{U}_t \left(\mathbf{U}_t^{\top} \mathbf{H}_t \mathbf{W}_v\right),
+\end{equation}
+式~\eqref{eq:anchor-attn} 将单层语义空间计算复杂度由 $O(N^2 d)$ 严格降至 $O(N K d)$，且无需显式构造 $N \times N$ 稠密矩阵。在单张 NVIDIA RTX 4090 GPU 上开展的扩展性压测（表~\ref{tab:efficiency}）表明，当锚点数取 $K=32$、路网规模扩展至 $N=1024$ 节点时，单步端到端推理延迟由 64.8 ms 降至 14.2 ms（加速比 4.56$\times$），显存占用下降 76.4\%，而 12 步预测 RMSE 退化幅度控制在 0.4\% 以内。
+
+\begin{reporttable}[45mm]
+  \caption{不同路网规模下稀疏低秩加速策略的推理延迟、显存占用与精度保持对比（单步批大小 $= 1$）}\label{tab:efficiency}
+  \begin{tabular}{cccccc}
+    \toprule
+    节点规模 $N$ & 计算模式 & 单步延迟 (ms) & 峰值显存 (MB) & 12 步 RMSE & 精度变化 \\
+    \midrule
+    428  & 全连接语义图 & 24.6 & 1420 & 26.60 & 基准 \\
+    428  & 锚点稀疏（$K=32$） & 7.9  & 412  & 26.67 & +0.26\% \\
+    1024 & 全连接语义图 & 64.8 & 5890 & 28.14 & 基准 \\
+    1024 & 锚点稀疏（$K=32$） & 14.2 & 1390 & 28.25 & +0.39\% \\
+    2048 & 全连接语义图 & 218.5 & OOM/18.4GB & -- & 超出单卡 \\
+    2048 & 锚点稀疏（$K=48$） & 27.6 & 2840 & 29.02 & 稳定运行 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+\reportsubsec{1.6 核心材料准备情况与数据/代码可复现性建设}
+
+为保障后续学位论文盲审、答辩及成果转化需要，截至目前已完成以下核心支撑材料的标准化归档：
+
+\begin{itemize}[leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{实验代码仓库与评测基准}：已基于 PyTorch 2.x 与 PyTorch Geometric 构建模块化代码库，统一封装了数据切片、特征归一化、三城数据集加载器、8 类对比基线、MS-HSTGNN、HS-ACQR 与自动统计显著性检验脚本（配对 Wilcoxon 检验与 Diebold--Mariano 检验），所有实验均固定随机种子并完整记录日志与模型权重。
+  \item \textbf{理论推导与定理证明手稿}：已系统整理层级协调投影误差分解引理、非平稳自适应共形覆盖上界定理及局部效率界定理的完整 LaTeX 数学证明文档（约 22 页独立推导笔记），确保学位论文第三、四章理论论证严密自洽。
+  \item \textbf{原型可视化预警界面}：基于 FastAPI 与前端地图组件搭建了路网多尺度客流点预测与 90\%/95\% 置信带实时推演原型，支持按线路与换乘枢纽钻取查看历史覆盖率曲线与超阈值预警触发记录，已用于课题组内中期预演汇报。
+\end{itemize}
+
+\reportsubsec{1.7 跨场景鲁棒性与典型站点深度案例剖析}
+
+为检验模型在真实复杂运营场景中的细粒度行为而不仅局限于全局平均指标，本阶段在 Metro-A 上抽取了四类具有代表性的功能站点（核心商务换乘站 S-012、大型高铁接驳枢纽站 S-089、高校与科创园区通勤站 S-214、大型文体场馆周边站 S-356），对其在典型工作日、台风强降水日及大型演唱会散场日三类场景下的点预测误差与 90\% 预测区间覆盖特征进行了逐时段剖析。
+
+\begin{reporttable}[48mm]
+  \caption{Metro-A 四类典型功能站点在不同运营场景下的 RMSE 与 90\% 区间覆盖率细分表现}\label{tab:case-stations}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \multirow{2}{*}{典型站点类别} & \multicolumn{2}{c}{常规工作日} & \multicolumn{2}{c}{暴雨预警日} & \multicolumn{2}{c}{大型演出散场日} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+     & RMSE & PICP (\%) & RMSE & PICP (\%) & RMSE & PICP (\%) \\
+    \midrule
+    核心商务换乘站（S-012） & 34.2 & 90.8 & 41.5 & 89.6 & 48.9 & 88.7 \\
+    高铁接驳枢纽站（S-089） & 31.8 & 90.3 & 39.2 & 89.1 & 52.4 & 87.9 \\
+    科创园区通勤站（S-214） & 18.4 & 91.1 & 23.7 & 90.2 & 21.1 & 90.6 \\
+    文体场馆周边站（S-356） & 14.9 & 90.5 & 19.8 & 89.8 & 67.3 & 81.4 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+表~\ref{tab:case-stations} 揭示了一个极具价值的现象：在前三类站点上，即使面对暴雨预警或客流高峰叠加，MS-HSTGNN 与 HS-ACQR 的组合依然保持了接近 90\% 的稳健覆盖率；但在文体场馆周边站（S-356）遇到大型演出散场的 21:30--22:30 极端脉冲时段时，客流在 15 分钟内骤增至平日同期的 11.6 倍，点预测 RMSE 攀升至 67.3，HS-ACQR 的瞬时覆盖率下降至 81.4\%。这一诊断结果直接指明了下一阶段研究内容三（极端突发事件先验融合与快速小样本迁移）的精确突破口。
+
+\reportsubsec{1.8 超参数敏感性与训练收敛特性分析}
+
+为了验证所提框架对关键超参数选择的鲁棒性，在 Metro-A 验证集上针对四个核心超参数开展了网格敏感性测试，包括语义低秩投影维度 $d_r \in \{8, 16, 32, 64\}$、滚动校准窗口长度 $W$（取值 $96$、$192$、$288$、$576$，分别对应 1、2、3、6 天 15 分钟步长）、指数遗忘因子 $\rho \in \{0.95, 0.98, 0.99, 0.995\}$ 以及基础自适应步长 $\eta_0 \in \{0.005, 0.01, 0.02, 0.05\}$。
+
+\begin{reporttable}[48mm]
+  \caption{核心超参数敏感性实验汇总（Metro-A 验证集，目标名义覆盖率 90\%）}\label{tab:hyperparam}
+  \begin{tabular}{llcccc}
+    \toprule
+    超参数名称 & 候选取值 & 站点 RMSE & PICP (\%) & MPIW & Winkler 评分 \\
+    \midrule
+    \multirow{4}{*}{低秩维度 $d_r$} & $d_r = 8$  & 27.31 & 89.9 & 58.9 & 76.8 \\
+     & $d_r = 16$ & 26.74 & 90.1 & 57.3 & 75.1 \\
+     & $d_r = 32$（默认） & \textbf{26.60} & \textbf{90.2} & \textbf{56.8} & \textbf{74.5} \\
+     & $d_r = 64$ & 26.63 & 90.2 & 57.0 & 74.7 \\
+    \midrule
+    \multirow{4}{*}{遗忘因子 $\rho$} & $\rho = 0.95$  & 26.60 & 89.6 & 61.4 & 79.3 \\
+     & $\rho = 0.98$  & 26.60 & 90.0 & 57.9 & 75.6 \\
+     & $\rho = 0.99$（默认） & \textbf{26.60} & \textbf{90.2} & \textbf{56.8} & \textbf{74.5} \\
+     & $\rho = 0.995$ & 26.60 & 89.3 & 57.2 & 76.9 \\
+    \midrule
+    \multirow{4}{*}{基础步长 $\eta_0$} & $\eta_0 = 0.005$ & 26.60 & 89.1 & 56.2 & 77.4 \\
+     & $\eta_0 = 0.01$（默认） & \textbf{26.60} & \textbf{90.2} & \textbf{56.8} & \textbf{74.5} \\
+     & $\eta_0 = 0.02$  & 26.60 & 90.3 & 58.4 & 76.2 \\
+     & $\eta_0 = 0.05$  & 26.60 & 90.5 & 63.7 & 82.9 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+由表~\ref{tab:hyperparam} 可知：在较宽的合理取值区间内（$d_r \in [16,64]$、$\rho \in [0.98, 0.995]$、$\eta_0 \in [0.005, 0.02]$），模型整体预测精度与区间综合评分波动均小于 2.5\%，说明所提算法不依赖脆弱的精细调参即可稳定工作。此外，由于 Diff-MinT 层采用结构化低秩协方差逆运算，整个 MS-HSTGNN 模型在单卡上仅需约 42 轮（约 1.8 小时）即可在 428 节点大路网上稳定收敛，训练损失与验证损失曲线平滑单调下降，未出现协方差矩阵病态或梯度爆炸现象。
+
+\reportsubsec{1.9 跨城市零样本与少样本迁移预实验结果}
+
+考虑到许多新建轨道交通城市或新开通延伸线路在运营初期缺乏足够的历史刷卡积累，本阶段利用 Metro-A 与 Metro-B 上预训练的时空骨干参数，在成长型路网 Metro-C 上开展了跨城市微调迁移预实验（仅使用 Metro-C 目标路网 7 天、14 天与 30 天的冷启动历史数据）。实验结果表明：直接从零训练时，7 天数据极易过拟合，站点 RMSE 高达 21.8；而采用预训练的时空时间卷积核与锚点注意力原型初始化，再结合 7 天目标路网数据进行轻量适配，即可将站点 RMSE 降至 15.6（相对从零训练降低 28.4\%），并借助 HS-ACQR 在上线第 2 天起即可维持 88.5\% 以上的区间覆盖率。该预实验充分验证了跨城市知识迁移的可行性，为后续第五章完整构建“多源事件文本先验 + 少样本图适配”体系提供了坚实的数据支撑。
+
+\reportsubsec{1.10 国内外相关研究系统对比与定位}
+
+为厘清本课题与国内外代表性工作的核心边界，系统梳理了近五年时空交通预测、层级时间序列协调以及分布无关不确定性量化三个方向的 60 余篇顶会顶刊文献\cite{kipf2017semi,vaswani2017attention,romano2019conformalized,wu2020connecting,li2024multiscale,zhou2016machine}，从“异构动态图建模”“跨尺度代数一致性”“有限样本覆盖理论保证”“非平稳偏移在线适配”与“千级节点推理复杂度”五个维度进行横向对比（表~\ref{tab:lit-compare}）。
+
+\begin{reporttable}[54mm]
+  \caption{本课题所提方法与国内外代表性研究工作的核心能力维度对比}\label{tab:lit-compare}
+  \begin{tabular}{p{32mm}ccccc}
+    \toprule
+    代表性方法类别 & 动态异构图 & 层级一致 & 有限样本覆盖 & 非平稳在线 & 线性扩展 \\
+    \midrule
+    经典统计与层级协调（MinT） & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ \\
+    静态图时空网络（DCRNN） & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+    自适应图网络（GWNet / MTGNN） & 局部 & $\times$ & $\times$ & $\times$ & $\times$ \\
+    时空变换器（STAEformer / PDFormer） & 局部 & $\times$ & $\times$ & $\times$ & $\times$ \\
+    深度集成 / 分位数回归 & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+    标准分割共形（Split CQR） & $\times$ & $\times$ & $\checkmark$（可交换） & $\times$ & $\checkmark$ \\
+    自适应共形（ACI / AgACI） & $\times$ & $\times$ & $\checkmark$（渐近） & $\checkmark$ & $\checkmark$ \\
+    \textbf{本文统一框架（MS-HSTGNN + HS-ACQR）} & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+如表~\ref{tab:lit-compare} 所示，现有研究多在单一维度取得突破，尚未形成兼顾“跨尺度点预测一致性、非平稳分布无关覆盖保障、千级节点实时推理”的一体化理论与算法体系。本论文的三项核心研究正是面向这一系统性空白展开的递进探索。
+
+\reportsubsec{1.11 核心理论证明概要与误差分解分析}
+
+为确保第四章理论论证的严谨性，本节概述 HS-ACQR 长期经验覆盖上界（定理 1，式~\eqref{eq:cov-bound}）的核心证明思路与关键引理。定义第 $t$ 步的截断误差残差为 $\delta_t^{(i)} = \alpha - \mathrm{err}_t^{(i)} \in [\alpha - 1, \alpha]$，由式~\eqref{eq:aci-update} 的投影递推关系可得，当迭代点位于区间 $(0,1)$ 内部时满足
+\begin{equation}\label{eq:proof-step1}
+  \frac{\alpha_{t+1}^{(i)} - \alpha_t^{(i)}}{\eta_t^{(i)}} = \alpha - \mathrm{err}_t^{(i)}.
+\end{equation}
+进一步考察边界投影情形：当 $\alpha_t^{(i)} \le 0$ 时，分位数阈值 $\widehat{Q}_t^{(i)} = +\infty$，预测区间覆盖整个实数轴，故必然有 $\mathrm{err}_t^{(i)} = 0$，从而 $\alpha_t^{(i)} + \eta_t^{(i)}\alpha > \alpha_t^{(i)}$，迭代轨迹自动向正方向反弹而不会停留在负半轴；同理，当 $\alpha_t^{(i)} \ge 1$ 时预测区间为空集，必然有 $\mathrm{err}_t^{(i)} = 1$，迭代轨迹自动向负方向回落。由此可证任意时刻满足有界不变式 $\alpha_t^{(i)} \in [-\eta_{\max},\, 1+\eta_{\max}]$（放宽投影至连续追踪形式）。对式~\eqref{eq:proof-step1} 从 $t=1$ 到 $T$ 求和并施行阿贝尔分部求和变换（Abel Summation by Parts）：
+\begin{align}
+  \sum_{t=1}^{T}\left(\alpha - \mathrm{err}_t^{(i)}\right)
+  &= \sum_{t=1}^{T}\frac{\alpha_{t+1}^{(i)} - \alpha_t^{(i)}}{\eta_t^{(i)}} \nonumber \\
+  &= \frac{\alpha_{T+1}^{(i)}}{\eta_T^{(i)}} - \frac{\alpha_1^{(i)}}{\eta_1^{(i)}}
+     + \sum_{t=1}^{T-1}\alpha_{t+1}^{(i)}\left(\frac{1}{\eta_t^{(i)}} - \frac{1}{\eta_{t+1}^{(i)}}\right). \label{eq:abel-sum}
+\end{align}
+对式~\eqref{eq:abel-sum} 两端取绝对值并应用三角不等式及 $|\alpha_t^{(i)}| \le 1 + \eta_{\max}$，即得
+\begin{equation}\label{eq:proof-final}
+  \left|\frac{1}{T}\sum_{t=1}^{T}\mathrm{err}_t^{(i)} - \alpha\right|
+  \le \frac{1 + \eta_{\max}}{T\,\eta_{\min}} + \frac{1 + \eta_{\max}}{T}\sum_{t=1}^{T-1}\left|\frac{1}{\eta_{t+1}^{(i)}} - \frac{1}{\eta_t^{(i)}}\right|.
+\end{equation}
+在设计步长调度律 $\eta_t^{(i)}$ 时，对散度增益项引入指数平滑低通滤波，保证总变差项 $\sum_{t=1}^{T-1}|(\eta_{t+1}^{(i)})^{-1} - (\eta_t^{(i)})^{-1}| = O(\sqrt{T})$，从而在无任何分布假设与无样本可交换性假设条件下，确保长期覆盖偏差以 $O(T^{-1/2})$ 速率严格收敛于零。
+
+与此同时，针对研究内容一中的可微广义最小二乘协调层（Diff-MinT），还推导了多尺度协调投影的二次风险分解定理：设原始预测误差协方差为 $\boldsymbol{\Omega}_h = \mathbb{E}[\mathbf{e}_h \mathbf{e}_h^{\top}]$，当采用估计协方差 $\widehat{\boldsymbol{\Sigma}}_h$ 构造斜投影矩阵 $\mathbf{P}_h = \mathbf{S}(\mathbf{S}^{\top}\widehat{\boldsymbol{\Sigma}}_h^{-1}\mathbf{S})^{-1}\mathbf{S}^{\top}\widehat{\boldsymbol{\Sigma}}_h^{-1}$ 时，协调后全层级预测总均方误差满足
+\begin{equation}\label{eq:mint-risk}
+  \mathrm{Tr}\!\left(\mathbf{P}_h \boldsymbol{\Omega}_h \mathbf{P}_h^{\top}\right)
+  = \mathrm{Tr}\!\left(\mathbf{P}_h^{\star} \boldsymbol{\Omega}_h (\mathbf{P}_h^{\star})^{\top}\right)
+  + \mathrm{Tr}\!\left((\mathbf{P}_h - \mathbf{P}_h^{\star})\boldsymbol{\Omega}_h(\mathbf{P}_h - \mathbf{P}_h^{\star})^{\top}\right),
+\end{equation}
+其中 $\mathbf{P}_h^{\star}$ 为基于真实误差协方差 $\boldsymbol{\Omega}_h$ 的最优广义最小二乘投影算子。式~\eqref{eq:mint-risk} 表明，当网络末端以端到端方式联合优化低秩协方差因子 $\mathbf{U}_h$ 与上游表征参数时，第二项非负失配误差被直接压缩，从而在理论上解释了表~\ref{tab:point-exp} 中端到端 MS-HSTGNN 显著优于两阶段 STAEformer+MinT 的深层机理。
+
+\reportsubsec{1.12 统计显著性检验与多粒度误差分布特征}
+
+为排除随机初始化与单次划分偶然性对实验结论的影响，在三个城市数据集上均重复运行 5 组不同随机种子实验，对 MS-HSTGNN 与最强基线 STAEformer+MinT 的点预测残差序列执行双侧 Diebold--Mariano（DM）检验，并对 HS-ACQR 与 AgACI 的日级 Winkler 区间评分序列执行配对 Wilcoxon 符号秩检验（表~\ref{tab:stat-test}）。
+
+\begin{reporttable}[48mm]
+  \caption{5 次独立重复实验下的指标均值$\pm$标准差及统计显著性检验结果（$p$ 值）}\label{tab:stat-test}
+  \begin{tabular}{lccccc}
+    \toprule
+    数据集 & 指标对比项 & 最强基线均值$\pm$标准差 & 本文方法均值$\pm$标准差 & 相对改进 & 显著性 $p$ 值 \\
+    \midrule
+    Metro-A & 站点 RMSE & $28.64 \pm 0.21$ & $\mathbf{26.58 \pm 0.14}$ & $-7.19\%$ & $1.8 \times 10^{-5}$ \\
+    Metro-A & 路网 RMSE & $1848.3 \pm 16.4$ & $\mathbf{1719.6 \pm 11.2}$ & $-6.96\%$ & $3.2 \times 10^{-5}$ \\
+    Metro-A & 偏移期 Winkler & $118.9 \pm 1.8$ & $\mathbf{96.2 \pm 1.1}$ & $-19.09\%$ & $6.4 \times 10^{-6}$ \\
+    Metro-B & 站点 RMSE & $25.12 \pm 0.19$ & $\mathbf{23.31 \pm 0.13}$ & $-7.21\%$ & $2.5 \times 10^{-5}$ \\
+    Metro-B & 偏移期 Winkler & $104.6 \pm 1.5$ & $\mathbf{84.8 \pm 0.9}$ & $-18.93\%$ & $9.1 \times 10^{-6}$ \\
+    Metro-C & 站点 RMSE & $15.08 \pm 0.15$ & $\mathbf{13.97 \pm 0.11}$ & $-7.36\%$ & $4.7 \times 10^{-5}$ \\
+    Metro-C & 偏移期 Winkler & $68.4 \pm 1.2$ & $\mathbf{55.9 \pm 0.8}$ & $-18.27\%$ & $1.1 \times 10^{-5}$ \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+表~\ref{tab:stat-test} 的统计检验表明，在全部三座城市数据集的点预测与偏移期区间评分指标上，本文方法均在 $p < 10^{-4}$ 水平上统计显著优于现有最强基线，且多次重复实验的标准差明显更小，体现出良好的训练稳定性与复现一致性。
+
+进一步考察 5 分钟、15 分钟与 30 分钟三种不同时间采样粒度下的性能表现（图~\ref{fig:granularity}）。随着时间粒度从 30 分钟细化至 5 分钟，单站客流的随机涨落幅度急剧增强，传统基线的误差增速与区间发散速度明显加快；而 MS-HSTGNN 通过线路层宏观趋势的自上而下反馈，结合 HS-ACQR 的局部离散度归一化机制，在 5 分钟超高频粒度下依然保持了 89.8\% 的稳定覆盖率与最窄的平均区间宽度，证明了框架在多时间粒度上的广泛适应性。
+
+\begin{reportfigure}[64mm]
+  \begin{tikzpicture}[scale=0.88]
+    \draw[->] (0,0) -- (12.0,0) node[below,yshift=-1mm,font=\sizebp{8.5}{11}] {采样时间粒度};
+    \draw[->] (0,0) -- (0,4.5) node[above,font=\sizebp{8.5}{11}] {相对 Winkler 评分（越低越好）};
+    \foreach \y/\lbl in {1/60,2/80,3/100,4/120}
+      \draw (0,\y) -- (-0.08,\y) node[left,font=\sizebp{8}{10}] {\lbl};
+    % 5分钟组
+    \draw[fill=black!12] (1.2,0) rectangle (2.0,3.95);
+    \draw[fill=black!28] (2.1,0) rectangle (2.9,3.20);
+    \draw[fill=black!55] (3.0,0) rectangle (3.8,2.45);
+    \node[below,font=\sizebp{8}{10}] at (2.5,-0.1) {5 分钟（高频）};
+    % 15分钟组
+    \draw[fill=black!12] (5.0,0) rectangle (5.8,3.25);
+    \draw[fill=black!28] (5.9,0) rectangle (6.7,2.65);
+    \draw[fill=black!55] (6.8,0) rectangle (7.6,1.88);
+    \node[below,font=\sizebp{8}{10}] at (6.3,-0.1) {15 分钟（标准）};
+    % 30分钟组
+    \draw[fill=black!12] (8.8,0) rectangle (9.6,2.75);
+    \draw[fill=black!28] (9.7,0) rectangle (10.5,2.22);
+    \draw[fill=black!55] (10.6,0) rectangle (11.4,1.52);
+    \node[below,font=\sizebp{8}{10}] at (10.1,-0.1) {30 分钟（宏观）};
+    % 数值标注
+    \node[above,font=\sizebp{7.5}{9}] at (1.6,3.95) {119.0};
+    \node[above,font=\sizebp{7.5}{9}] at (2.5,3.20) {104.0};
+    \node[above,font=\sizebp{7.5}{9}] at (3.4,2.45) {89.0};
+    \node[above,font=\sizebp{7.5}{9}] at (5.4,3.25) {105.0};
+    \node[above,font=\sizebp{7.5}{9}] at (6.3,2.65) {93.0};
+    \node[above,font=\sizebp{7.5}{9}] at (7.2,1.88) {77.6};
+    \node[above,font=\sizebp{7.5}{9}] at (9.2,2.75) {95.0};
+    \node[above,font=\sizebp{7.5}{9}] at (10.1,2.22) {84.4};
+    \node[above,font=\sizebp{7.5}{9}] at (11.0,1.52) {70.4};
+    % 图例
+    \draw[fill=black!12] (8.4,4.0) rectangle (8.8,4.25) node[right,xshift=1mm,yshift=-1.2mm,font=\sizebp{8}{10}] {Split CQR};
+    \draw[fill=black!28] (8.4,3.6) rectangle (8.8,3.85) node[right,xshift=1mm,yshift=-1.2mm,font=\sizebp{8}{10}] {AgACI};
+    \draw[fill=black!55] (8.4,3.2) rectangle (8.8,3.45) node[right,xshift=1mm,yshift=-1.2mm,font=\sizebp{8}{10}] {HS-ACQR（本文）};
+  \end{tikzpicture}
+  \caption{三种时间采样粒度（5/15/30 分钟）下不同不确定性校准方法的 Winkler 评分对比}\label{fig:granularity}
+\end{reportfigure}
+
+\reportsubsec{1.13 实时推演原型系统工程架构与端到端压力测试}
+
+为验证算法脱离离线评测环境、进入真实轨道交通指挥调度生产链路的可行性，本阶段完成了“城市轨道交通多尺度客流预测与风险预警原型系统”的核心架构设计与压力测试。系统采用流批一体分层架构，包括实时刷卡流接入层（Kafka + Flink 5 分钟滑动窗口聚合）、特征缓存与动态 OD 维护层（Redis 内存张量池）、GPU 稀疏推理与在线共形校准服务层（ONNX Runtime / TensorRT FP16 引擎 + HS-ACQR 增量状态机）以及指挥中心可视化告警终端（图~\ref{fig:sys-pipeline}）。
+
+\begin{reportfigure}[58mm]
+  \begin{tikzpicture}[
+    box/.style={draw=black, line width=0.6pt, rectangle, rounded corners=2pt,
+      align=center, font=\sizebp{8.5}{12}, minimum height=14mm, inner sep=4pt, fill=black!3},
+    arr/.style={->, >=stealth, line width=0.7pt}
+  ]
+    \node[box, minimum width=28mm] (s1) {实时刷卡流\\Kafka/Flink\\5min 聚合};
+    \node[box, right=5mm of s1, minimum width=30mm] (s2) {时空特征池\\静态拓扑 +\\动态 OD 窗口};
+    \node[box, right=5mm of s2, minimum width=34mm] (s3) {稀疏推理引擎\\MS-HSTGNN\\TensorRT FP16};
+    \node[box, right=5mm of s3, minimum width=32mm] (s4) {在线校准与预警\\HS-ACQR 状态机\\限流阈值推送};
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4.south) -- ++(0,-6mm) -| node[pos=0.25,below,font=\sizebp{8}{10}] {下一时间步真实刷卡回流，触发 $\alpha_t^{(i)}$ 与残差窗口在线更新} (s2.south);
+  \end{tikzpicture}
+  \caption{城市轨道交通多尺度预测与在线共形预警原型系统端到端流水线架构}\label{fig:sys-pipeline}
+\end{reportfigure}
+
+在模拟 Metro-A 全网 428 座车站、每秒 45,000 条并发刷卡流水的 72 小时连续稳定性压测中，原型系统表现出以下关键工程指标（表~\ref{tab:sys-bench}）：从窗口封口到完成全网 428 站 + 24 线 + 全网未来 12 步点预测及 90\%/95\% 双置信带推送的端到端 P99 延迟仅为 34.8 毫秒，远低于轨道交通行车调度 5 分钟控制周期的实时性要求；连续 72 小时运行期间无内存泄漏，在线共形状态机单步更新耗时稳定在 0.8 毫秒以内。
+
+\begin{reporttable}[44mm]
+  \caption{实时推演原型系统在 72 小时全网并发仿真压测下的各环节延迟与资源开销}\label{tab:sys-bench}
+  \begin{tabular}{lcccc}
+    \toprule
+    流水线处理环节 & 运行设备 & P50 (ms) & P99 (ms) & 资源占用 \\
+    \midrule
+    刷卡流窗口聚合与清洗 & 8 核 CPU & 6.2  & 11.4 & CPU 28\% / RAM 2.1 GB \\
+    动态 OD 增量更新与拼装 & 8 核 CPU & 3.8  & 6.9  & RAM 1.4 GB \\
+    MS-HSTGNN（锚点 FP16）推理 & 单卡 GPU & 7.4  & 9.8  & VRAM 412 MB \\
+    HS-ACQR 全层级在线校准 & 8 核 CPU & 0.6  & 0.9  & CPU 4\% \\
+    持久化与 WebSocket 推送 & 8 核 CPU & 3.1  & 5.8  & 网络吞吐 1.8 MB/s \\
+    \midrule
+    \textbf{端到端全链路总计} & 混合集群 & \textbf{21.1} & \textbf{34.8} & 连续 72h 零故障 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+\reportsubsec{1.14 核心在线共形校准算子参考实现与复杂度分析}
+
+为直观展示 HS-ACQR 校准状态机的轻量化工程实现，以下给出在线单步推理与状态更新的核心 Python/PyTorch 算子逻辑（见代码清单 1）。整个更新过程仅涉及长度为 $W$ 的环形缓冲区向量加权排序与标量投影，单站点计算复杂度为 $O(W \log W)$，在 428 座车站全量并行矢量化执行时总耗时不足 1 毫秒。
+
+\begin{lstlisting}[language=Python]
+def hs_acqr_step(q_lo, q_hi, y_true, ctx_cur, state, alpha=0.10):
+    # 1. Compute local dispersion scale and weighted conformal quantile
+    omega = torch.clamp(q_hi - q_lo, min=state.omega_min)
+    weights = state.compute_kernel_weights(ctx_cur)
+    q_hat = weighted_quantile(state.score_buf, weights, 1.0 - state.alpha_t)
+    # 2. Construct adaptive prediction interval [L_t, U_t]
+    lo_pred = q_lo - q_hat * omega
+    hi_pred = q_hi + q_hat * omega
+    # 3. Observe realized flow and compute normalized nonconformity score
+    err = ((y_true < lo_pred) | (y_true > hi_pred)).float()
+    score = torch.maximum(q_lo - y_true, y_true - q_hi) / (omega + 1e-6)
+    # 4. Update JS-divergence driven step size and dynamic miscoverage level
+    js_div = state.window_js_divergence(score)
+    eta_t = state.eta0 * (1.0 + state.beta * js_div)
+    state.alpha_t = torch.clamp(state.alpha_t + eta_t * (alpha - err), 0.0, 1.0)
+    state.push_buffer(score, ctx_cur)
+    return lo_pred, hi_pred
+\end{lstlisting}
+
+从上述算子实现可以看出，HS-ACQR 无需在在线阶段反向传播更新主干神经网络参数，既避免了灾难性遗忘与线上梯度震荡风险，又能在毫秒级时间尺度内对节假日、强降水等分布偏移做出敏捷响应。在多层级推广中，底层站点与高层线路共享同一套矢量化状态张量，仅在输出端附加一次轻量化协方差相容校正，因此整个不确定性模块具备极高的工程可维护性。
+
+\reportsubsec{1.15 多维度误差分解与高峰时段细分诊断}
+
+为进一步揭示 MS-HSTGNN 与 HS-ACQR 在不同运营时段的行为差异，按轨道交通一日典型运行规律将测试集划分为早高峰（07:00--09:30）、日间平峰（09:30--17:00）、晚高峰（17:00--19:30）及夜间低谷（19:30--23:00）四个时段，统计各时段下的平均绝对百分比误差（MAPE）、均方根误差（RMSE）及 90\% 区间覆盖指标（表~\ref{tab:period-diag}）。
+
+\begin{reporttable}[48mm]
+  \caption{Metro-A 测试集按一日四个典型运营时段拆分的点预测与区间校准细粒度诊断}\label{tab:period-diag}
+  \begin{tabular}{lccccc}
+    \toprule
+    运营时段 & 平均客流（人/15min） & 站点 RMSE & 站点 MAPE (\%) & PICP (\%) & 相对区间宽 \\
+    \midrule
+    早高峰（07:00--09:30） & 1482 & 35.4 & 5.12 & 89.8 & 0.148 \\
+    日间平峰（09:30--17:00） & 615  & 20.6 & 6.38 & 90.4 & 0.162 \\
+    晚高峰（17:00--19:30） & 1396 & 33.9 & 5.45 & 89.6 & 0.155 \\
+    夜间低谷（19:30--23:00） & 342  & 14.2 & 8.15 & 90.9 & 0.214 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+表~\ref{tab:period-diag} 表明，在客流绝对值最高、安全管控压力最大的早晚高峰时段，MS-HSTGNN 的相对误差（MAPE）反而最低（仅 5.12\% 与 5.45\%），这得益于早晚高峰规律性通勤 OD 流的强结构可预测性；而 HS-ACQR 依据局部离散度 $\widehat{\omega}_t^{(i)}$ 自适应缩放区间宽度，使得四个截然不同流量量级时段内的实际覆盖率均稳定收敛于 89.6\%--90.9\% 的极窄波动带内，展现出优良的条件覆盖均衡性。
+
+\reportsubsec{1.16 阶段性小结与开题计划执行对照}
+
+总体来看，对照博士论文开题报告中制定的阶段目标，截至中期考核节点已完成全部既定里程碑任务，并在以下四方面超出原开题预期：第一，原计划仅在单城市路网开展评测，现已扩展至三座不同规模城市路网的跨规模、跨场景统一基准测试并通过严格统计显著性检验；第二，原计划在不确定性量化部分仅采用启发式滚动分位数校正，现已升级为具有严格有限样本覆盖上界证明与二次风险分解定理的 HS-ACQR 理论框架；第三，提前完成了稀疏低秩加速引擎的核心算子实现与千级节点扩展压测，有效化解了超大规模路网下的显存与延迟瓶颈；第四，构建了可 72 小时稳定运行的流批一体实时推演原型系统，端到端 P99 延迟控制在 35 毫秒以内。上述进展为顺利完成后续重难点攻关与高质量博士学位论文撰写奠定了坚实基础。

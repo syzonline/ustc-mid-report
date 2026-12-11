@@ -1,0 +1,52 @@
+% =============================================================================
+% 元数据与评审表字段配置
+% 只需编辑花括号中的值；全部留空且 chapters/*.tex 留空即可生成 6 页手写空表。
+% 封面、一（简况）与末页（中期考核评审表）自动复用相同字段。
+% =============================================================================
+\newcommand{\ChineseTitle}{}
+\newcommand{\EnglishTitle}{}
+\newcommand{\StudentName}{}
+\newcommand{\StudentID}{}
+\newcommand{\Gender}{}
+\newcommand{\Advisor}{}
+\newcommand{\SecondAdvisor}{} % 留空时封面保留“（选填）”
+\newcommand{\Department}{}
+\newcommand{\Discipline}{}
+\newcommand{\ResearchArea}{}
+\newcommand{\FormDate}{}
+\newcommand{\DegreeType}{}      % 硕士 / 博士
+\newcommand{\StudyMode}{}       % 全日制 / 非全日制
+\newcommand{\ResearchProject}{}
+\newcommand{\AbstractText}{}
+\newcommand{\ChineseKeywords}{} % 三至五个，以空格分隔
+\newcommand{\EnglishKeywords}{} % 三至五个，以 / 分隔
+
+% -----------------------------------------------------------------------------
+% 长文正文章节文件路径（推荐：适合 25-30 页博士报告分章写作）
+% 如直接在下方 \OverallProgress 等宏中填入短文本，则自动优先使用宏内文本。
+% -----------------------------------------------------------------------------
+\renewcommand{\OverallProgressFile}{chapters/01_overall_progress.tex}
+\renewcommand{\ProblemsAndMeasuresFile}{chapters/02_problems_measures.tex}
+\renewcommand{\ResearchOutputsFile}{chapters/03_research_outputs.tex}
+\renewcommand{\NextStepsFile}{chapters/04_next_steps.tex}
+
+% 短文本快捷宏（向后兼容；留空时自动读取上面的 chapters/*.tex 文件）
+\newcommand{\OverallProgress}{}
+\newcommand{\ProblemsAndMeasures}{}
+\newcommand{\ResearchOutputs}{}
+\newcommand{\NextSteps}{}
+
+% -----------------------------------------------------------------------------
+% 末页中期考核评审表：评审组成员（姓名、职称、工作单位；第四列留作手签，保留五行）
+% -----------------------------------------------------------------------------
+\newcommand{\CommitteeRows}{%
+  \Member{}{}{}%
+  \Member{}{}{}%
+  \Member{}{}{}%
+  \Member{}{}{}%
+  \Member{}{}{}%
+}
+\newcommand{\AdvisorOpinion}{}
+\newcommand{\PanelOpinion}{}
+\newcommand{\PanelDecision}{} % 通过 / 不通过
+\newcommand{\PanelGrade}{}    % 优秀 / 良好 / 一般

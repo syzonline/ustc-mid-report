@@ -1,0 +1,25 @@
+# LaTeX build intermediates (keep prebuilt build/*.pdf if desired, or ignore all build/)
+build/work/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+missfont.log
+
+# Local font binaries (fetch via `make fetch-fonts` instead of committing large/proprietary files)
+fonts/*.ttf
+fonts/*.TTF
+fonts/*.otf
+fonts/*.OTF
+fonts/*.ttc
+fonts/*.TTC
+
+# Python cache
+__pycache__/
+*.pyc

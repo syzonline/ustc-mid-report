@@ -1,0 +1,47 @@
+% =============================================================================
+% 25-30 页博士中期报告长文示例元数据（姓名、数据与单位均为虚构，用于跨页排版验证）
+% =============================================================================
+\renewcommand{\ChineseTitle}{面向超大规模城市轨道交通网络的多尺度时空客流预测与分布无关不确定性量化研究}
+\renewcommand{\EnglishTitle}{Multiscale Spatiotemporal Passenger Flow Forecasting and Distribution-Free Uncertainty Quantification for Mega-City Urban Rail Transit Networks}
+\renewcommand{\StudentName}{陈明}
+\renewcommand{\StudentID}{BA230001}
+\renewcommand{\Gender}{男}
+\renewcommand{\Advisor}{周宁}
+\renewcommand{\SecondAdvisor}{}
+\renewcommand{\Department}{计算机科学与技术学院}
+\renewcommand{\Discipline}{计算机科学与技术}
+\renewcommand{\ResearchArea}{时空数据挖掘与不确定性量化}
+\renewcommand{\FormDate}{二〇二六年十二月}
+\renewcommand{\DegreeType}{博士}
+\renewcommand{\StudyMode}{全日制}
+\renewcommand{\ResearchProject}{国家自然科学基金重点项目“复杂城市交通系统时空演化机理与智能调度方法”（批准号：6233XXXX）}
+
+\renewcommand{\AbstractText}{%
+  超大规模城市轨道交通网络在日常高峰、极端天气与大型公共活动场景下呈现出高度非平稳、多尺度耦合以及长尾突发的时空客流演化特征。既有深度学习时空预测模型大多聚焦于点预测精度的提升，缺乏对多尺度层级一致性约束与非平稳分布偏移下预测区间可靠性的系统刻画，难以直接支撑城市轨道交通行车调度与大客流安全预警等高风险决策场景。
+
+  围绕上述核心科学问题，本博士学位论文开展了三个递进层次的系统研究。首先，针对轨道交通“站点—线路—路网”跨尺度协同预测难题，构建了融合静态拓扑与动态客流语义的多尺度异构时空图神经网络（MS-HSTGNN），通过跨层双向消息传递与可微层级协调投影算子，在保证多粒度预测结果代数一致性的同时，将路网级与站点级均方根误差分别降低 11.4\% 与 8.7\%。其次，针对传统贝叶斯近似与分位数回归在节假日、恶劣天气等非平稳偏移下覆盖率剧烈退化的问题，提出了基于局部状态加权与在线自适应步长的分层共形校准框架（HS-ACQR），从理论上证明了在有限样本、非可交换时间序列条件下该框架能够实现渐近精确的边际覆盖保证与显著收窄的区间宽度。再次，面向实际路网实时推理的低延迟部署需求，设计了稀疏动态邻接重构与低秩时空分解加速策略，使千级站点路网的单步端到端推理延迟控制在 18 毫秒以内。
+
+  截至中期考核阶段，已完成前两部分核心理论推导、多城市大规模真实数据集上的系统对照与消融实验，以及原型系统核心推理引擎开发。已在一级学术期刊及人工智能领域国际会议发表和录用高水平学术论文 3 篇，申请国家发明专利 2 项。下一阶段将重点推进极端突发事件场景下的鲁棒迁移机制研究与学位论文整体撰写工作。%
+}
+
+\renewcommand{\ChineseKeywords}{城市轨道交通　时空客流预测　多尺度图神经网络　共形预测　不确定性量化}
+\renewcommand{\EnglishKeywords}{urban rail transit / spatiotemporal forecasting / multiscale GNN / conformal prediction / uncertainty quantification}
+
+% 指向长文示例分章文件
+\renewcommand{\OverallProgressFile}{examples/long_demo/01_overall_progress.tex}
+\renewcommand{\ProblemsAndMeasuresFile}{examples/long_demo/02_problems_measures.tex}
+\renewcommand{\ResearchOutputsFile}{examples/long_demo/03_research_outputs.tex}
+\renewcommand{\NextStepsFile}{examples/long_demo/04_next_steps.tex}
+
+% 评审表：5 行专家名单与考核意见（验证嵌套表 6 勾选）
+\renewcommand{\CommitteeRows}{%
+  \Member{林青}{教授}{中国科学技术大学}%
+  \Member{吴清}{教授}{中国科学技术大学}%
+  \Member{赵远}{研究员}{中国科学院合肥物质科学研究院}%
+  \Member{孙哲}{教授}{合肥工业大学}%
+  \Member{钱宁}{副教授}{中国科学技术大学}%
+}
+\renewcommand{\AdvisorOpinion}{该生入学以来科研态度严谨踏实，理论基础扎实，在时空客流预测与分布无关不确定性量化方向已形成清晰的论文体系并取得阶段性高质量成果。同意提交学位论文中期考核。}
+\renewcommand{\PanelOpinion}{该生中期报告结构完整、工作扎实、实验验证充分，阶段性成果达到博士中期考核要求。建议在后续工作中进一步深化极端突发大客流场景下的分布外泛化理论分析。}
+\renewcommand{\PanelDecision}{通过}
+\renewcommand{\PanelGrade}{优秀}

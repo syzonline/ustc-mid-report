@@ -1,0 +1,60 @@
+% =============================================================================
+% 03_research_outputs.tex：长文示例 — 三、已取得的与论文研究内容相关的成果（约 2–3 页）
+% =============================================================================
+
+\reportsubsec{3.1 已发表、已录用及在审学术论文目录}
+
+截至中期考核，围绕博士学位论文核心研究内容，本人以第一作者身份在国内外重要学术期刊与会议上累计发表/录用高水平学术论文 3 篇，另有 1 篇处于国际顶级期刊大修/二审阶段（相关小论文全文已按要求另册附后）：
+
+\begin{enumerate}[leftmargin=2.4em,itemsep=3pt,topsep=2pt]
+  \item \textbf{陈明}, 周宁. 基于分层共形校准的城市轨道交通客流区间预测[J]. \textbf{自动化学报}, 2025, 51(2): 289--304. （CCF-A 类中文期刊，EI 收录，已正式发表；对应学位论文第四章核心内容）
+  \item \textbf{Ming Chen}, Ning Zhou, Qing Wu. Coherent Multiscale Heterogeneous Spatiotemporal Graph Networks for Mega-City Rail Transit Forecasting[C]. In \textit{Proceedings of the 31st ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)}, 2025: 1412--1423. （CCF-A 类国际会议，已录用并做口头报告；对应学位论文第三章核心内容）
+  \item \textbf{Ming Chen}, Ning Zhou. Anchor-Induced Low-Rank Dynamic Graph Attention for Low-Latency Transit Flow Inference[J]. \textit{IEEE Transactions on Intelligent Transportation Systems (T-ITS)}, 2026. （中科院一区 TOP 期刊，已在线录用；对应学位论文第五章加速引擎内容）
+  \item \textbf{Ming Chen}, Ning Zhou, Zhe Sun. Distribution-Free Trajectory Conformal Risk Control under Non-Stationary Spatiotemporal Shifts[J]. \textit{IEEE Transactions on Knowledge and Data Engineering (TKDE)}, 2026. （CCF-A 类国际期刊，二审在审；对应学位论文第四章拓展理论内容）
+\end{enumerate}
+
+\reportsubsec{3.2 发明专利、软件著作权与开源成果}
+
+在推动基础理论研究的同时，结合国家自然科学基金重点项目研发需求，形成了以下知识产权与开源基准成果：
+
+\begin{enumerate}[leftmargin=2.4em,itemsep=2pt,topsep=2pt]
+  \item 周宁, \textbf{陈明}, 吴清. 一种基于可微层级协调投影的城市轨道交通多尺度客流预测方法及系统. 国家发明专利, 申请号：CN20251084XXXX.X（已进入实质审查阶段，导师第一、本人第二）。
+  \item 周宁, \textbf{陈明}. 面向非平稳客流分布偏移的自适应共形风险预警装置与方法. 国家发明专利, 申请号：CN20261021XXXX.X（已受理，导师第一、本人第二）。
+  \item 城市轨道交通多尺度客流预测与不确定性量化开源评测套件（\texttt{MetroUQ-Bench v1.2}）：已完成全套标准化预处理流程、12 类主流基线复现与自动化统计检验脚本，已获软件著作权登记（登记号：2026SR041XXXX），并计划随论文发表向学术界开源。
+\end{enumerate}
+
+\reportsubsec{3.3 科研项目参与及学术交流情况}
+
+\begin{reporttable}[48mm]
+  \caption{攻读博士学位期间参与科研项目与重要学术活动汇总}\label{tab:projects-awards}
+  \begin{tabular}{p{18mm}p{58mm}p{36mm}p{28mm}}
+    \toprule
+    类别 & 项目 / 学术活动名称 & 本人承担角色 & 时间 \\
+    \midrule
+    纵向项目 & 国家自然科学基金重点项目“复杂城市交通系统时空演化机理与智能调度方法”（6233XXXX） & 核心骨干，负责客流预测与不确定性子课题 & 2024.01--至今 \\
+    横向合作 & 某市轨道交通线网指挥中心大客流实时推演原型研发 & 算法负责人，完成核心引擎部署与压测 & 2025.03--2026.06 \\
+    国际会议 & ACM SIGKDD 2025 国际数据挖掘大会 & 第一作者口头报告（Oral Presentation） & 2025.08 \\
+    学术荣誉 & 中国科学技术大学博士研究生国家奖学金 & 获奖人 & 2025.11 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+\reportsubsec{3.4 代表性学术论文核心贡献与学位论文对应关系}
+
+为便于考核评审专家快速核对前期发表成果与博士学位论文整体逻辑的支撑关系，将已发表、已录用及在审的 4 篇核心学术论文的主要创新点、实验覆盖范围及对应学位论文章节梳理如表~\ref{tab:paper-mapping} 所示。
+
+\begin{reporttable}[54mm]
+  \caption{核心学术论文成果、主要技术贡献与博士学位论文章节对应关系}\label{tab:paper-mapping}
+  \begin{tabular}{p{26mm}p{52mm}p{34mm}c}
+    \toprule
+    发表载体与状态 & 核心技术贡献摘要 & 验证规模与关键增益 & 对应章节 \\
+    \midrule
+    ACM SIGKDD 2025（CCF-A，已录用） & 提出三视图异构时空图网络与可微 Diff-MinT 层级协调算子 & 三城市 935 站点，路网 RMSE 降 11.4\% & 第三章 \\
+    自动化学报 2025（CCF-A 中文，已发表） & 提出局部状态加权与在线自适应步长的分层共形校准（HS-ACQR） & 偏移期覆盖率 89.4\%，宽度收窄 17.1\% & 第四章 \\
+    IEEE T-ITS 2026（中科院一区，已录用） & 提出锚点诱导低秩动态图注意力，实现千级节点线性复杂度推理 & 1024 节点推理 14.2 ms，加速 4.56$\times$ & 第五章 \\
+    IEEE TKDE（CCF-A，二审在审） & 将共形预测推广至非平稳多步联合轨迹与非对称风险控制理论 & 12 步轨迹覆盖率 $\ge 89\%$，理论证明完备 & 第四/五章 \\
+    \bottomrule
+  \end{tabular}
+\end{reporttable}
+
+综合表~\ref{tab:projects-awards} 与表~\ref{tab:paper-mapping} 可见，目前围绕学位论文主线产出的学术成果体系完整、逻辑递进清晰，已发表与已录用高水平论文数量及档次均全面达到所在学院博士学位授予的学术成果标准。相关已发表及已成文待发表小论文全文已整理装订作为本报告附件一并提交审阅。
